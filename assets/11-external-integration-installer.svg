@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="222" viewBox="0 0 620 222">
+
+    <style>
+      :root { color-scheme: light dark; }
+      .bg { fill:#f4f3ef; }
+      .panel { fill:#eceae5; }
+      .panel2 { fill:#e7e5df; }
+      .text { fill:#11110f; }
+      .muted { fill:#6e6d67; }
+      .line { stroke:#c9c7bf; }
+      .accent { fill:#11110f; }
+      .accentText { fill:#f4f3ef; }
+      @media (prefers-color-scheme: dark) {
+        .bg { fill:#111210; }
+        .panel { fill:#191a17; }
+        .panel2 { fill:#151613; }
+        .text { fill:#f0efe9; }
+        .muted { fill:#99988f; }
+        .line { stroke:#34352f; }
+        .accent { fill:#f0efe9; }
+        .accentText { fill:#111210; }
+      }
+      text { font-family: Arial, Helvetica, sans-serif; }
+    </style>
+    
+<rect class="bg" width="620" height="222"/>
+<line class="line" x1="0" y1="1" x2="620" y2="1"/>
+<text class="muted" x="18" y="34" font-size="12" font-weight="700" letter-spacing="1.7">11 / UTILITY</text>
+<text class="muted" x="574" y="34" font-size="18" text-anchor="end">↗</text>
+
+<text class="text" x="18" y="91" font-size="27" font-weight="700" letter-spacing="-0.8">External Integration Installer</text>
+<text class="muted" x="18" y="126" font-size="15">One-click installer and update manager for external UC integrations.</text>
+
+<line class="line" x1="18" y1="158" x2="602" y2="158"/>
+<text class="muted" x="18" y="191" font-size="10.5" font-weight="700" letter-spacing="1.15">RELEASES  ·  DEV BUILDS  ·  WEB MANAGEMENT</text>
+</svg>

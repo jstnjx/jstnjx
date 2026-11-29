@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="390" viewBox="0 0 1280 390">
+
+    <style>
+      :root { color-scheme: light dark; }
+      .bg { fill:#f4f3ef; }
+      .panel { fill:#eceae5; }
+      .panel2 { fill:#e7e5df; }
+      .text { fill:#11110f; }
+      .muted { fill:#6e6d67; }
+      .line { stroke:#c9c7bf; }
+      .accent { fill:#11110f; }
+      .accentText { fill:#f4f3ef; }
+      @media (prefers-color-scheme: dark) {
+        .bg { fill:#111210; }
+        .panel { fill:#191a17; }
+        .panel2 { fill:#151613; }
+        .text { fill:#f0efe9; }
+        .muted { fill:#99988f; }
+        .line { stroke:#34352f; }
+        .accent { fill:#f0efe9; }
+        .accentText { fill:#111210; }
+      }
+      text { font-family: Arial, Helvetica, sans-serif; }
+    </style>
+    
+<rect class="bg" width="1280" height="390" rx="2"/>
+<line class="line" x1="48" y1="42" x2="1232" y2="42"/>
+<text class="muted" x="48" y="78" font-size="14" font-weight="700" letter-spacing="2">[ OPEN SOURCE · UNFOLDED CIRCLE · HOME ASSISTANT ]</text>
+
+<text class="text" x="48" y="188" font-size="92" font-weight="700" letter-spacing="-4">Hey there, I'm Justin.</text>
+<text class="text" x="48" y="245" font-size="30" font-weight="500">Building tools for Unfolded Circle, Home Assistant</text>
+<text class="text" x="48" y="282" font-size="30" font-weight="500">and smart home automation.</text>
+
+<rect class="accent" x="48" y="326" width="164" height="40" rx="0"/>
+<text class="accentText" x="68" y="352" font-size="13" font-weight="700" letter-spacing="1.2">UNFOLDED.TOOLS ↗</text>
+
+<text class="muted" x="1090" y="352" font-size="15" font-weight="700">jstnjx.</text>
+<line class="line" x1="48" y1="382" x2="1232" y2="382"/>
+</svg>

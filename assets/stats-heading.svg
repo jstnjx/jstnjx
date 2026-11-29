@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="154" viewBox="0 0 1280 154">
+
+    <style>
+      :root { color-scheme: light dark; }
+      .bg { fill:#f4f3ef; }
+      .panel { fill:#eceae5; }
+      .panel2 { fill:#e7e5df; }
+      .text { fill:#11110f; }
+      .muted { fill:#6e6d67; }
+      .line { stroke:#c9c7bf; }
+      .accent { fill:#11110f; }
+      .accentText { fill:#f4f3ef; }
+      @media (prefers-color-scheme: dark) {
+        .bg { fill:#111210; }
+        .panel { fill:#191a17; }
+        .panel2 { fill:#151613; }
+        .text { fill:#f0efe9; }
+        .muted { fill:#99988f; }
+        .line { stroke:#34352f; }
+        .accent { fill:#f0efe9; }
+        .accentText { fill:#111210; }
+      }
+      text { font-family: Arial, Helvetica, sans-serif; }
+    </style>
+    
+<rect class="bg" width="1280" height="154"/>
+<text class="muted" x="0" y="27" font-size="13" font-weight="700" letter-spacing="1.8">[ UNFOLDED.TOOLS — LIVE STATISTICS ]</text>
+<text class="text" x="0" y="86" font-size="46" font-weight="700" letter-spacing="-1.7">A growing library for the Remote ecosystem.</text>
+<line class="line" x1="0" y1="126" x2="1280" y2="126"/>
+</svg>
