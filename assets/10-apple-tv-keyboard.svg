@@ -25,7 +25,10 @@
     
 <rect class="bg" width="620" height="222"/>
 <line class="line" x1="0" y1="1" x2="620" y2="1"/>
-<text class="muted" x="18" y="34" font-size="12" font-weight="700" letter-spacing="1.7">10 / INTEGRATION</text>
+<!-- Google Material Symbols Outlined: keyboard, wght 100, FILL 0, GRAD 0, opsz 24; Apache-2.0. -->
+<svg x="18" y="12" width="44" height="44" viewBox="0 -960 960 960"><path class="text" d="M192-252q-26 0-43-17t-17-43v-336q0-26 17-43t43-17h576q26 0 43 17t17 43v336q0 26-17 43t-43 17H192Zm0-28h576q12 0 22-10t10-22v-336q0-12-10-22t-22-10H192q-12 0-22 10t-10 22v336q0 12 10 22t22 10Zm140-52h296v-56H332v56ZM212-452h56v-56h-56v56Zm120 0h56v-56h-56v56Zm120 0h56v-56h-56v56Zm120 0h56v-56h-56v56Zm120 0h56v-56h-56v56ZM212-572h56v-56h-56v56Zm120 0h56v-56h-56v56Zm120 0h56v-56h-56v56Zm120 0h56v-56h-56v56Zm120 0h56v-56h-56v56ZM160-280v-400 400Z"/></svg>
+<rect x="17" y="11" width="46" height="46" rx="9" fill="none" stroke="#fff" stroke-width="1.5"/>
+<text class="muted" x="74" y="38" font-size="12" font-weight="700" letter-spacing="1.7">10 / INTEGRATION</text>
 <text class="muted" x="574" y="34" font-size="18" text-anchor="end">↗</text>
 
 <text class="text" x="18" y="91" font-size="27" font-weight="700" letter-spacing="-0.8">Apple TV Keyboard</text>

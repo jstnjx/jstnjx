@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="280" viewBox="0 0 1280 280" role="img" aria-labelledby="public-title public-desc">
+<title id="public-title">Contributions — awaiting refresh</title>
+<desc id="public-desc">Contribution data will be displayed after the first successful workflow refresh.</desc>
+<style>
+:root{color-scheme:light dark}.bg{fill:#f4f3ef}.text{fill:#11110f}.muted{fill:#6e6d67}.line{stroke:#c9c7bf}text{font-family:Arial,Helvetica,sans-serif}
+@media (prefers-color-scheme: dark) {.bg{fill:#111210}.text{fill:#f0efe9}.muted{fill:#99988f}.line{stroke:#34352f}}
+</style>
+<rect class="bg" width="1280" height="280"/>
+<text class="muted" x="48" y="27" font-size="13" font-weight="700" letter-spacing="1.8">[ GITHUB — CONTRIBUTION ACTIVITY ]</text>
+<text class="text" x="48" y="86" font-size="46" font-weight="700" letter-spacing="-1.7">Contributions.</text>
+<line class="line" x1="48" y1="126" x2="1232" y2="126"/>
+<text class="text" x="640" y="190" font-size="22" font-weight="700" text-anchor="middle">Awaiting first refresh.</text>
+<text class="muted" x="640" y="222" font-size="15" text-anchor="middle">The calendar will appear after the workflow generates verified contribution data.</text>
+<line class="line" x1="48" y1="265" x2="1232" y2="265"/>
+</svg>

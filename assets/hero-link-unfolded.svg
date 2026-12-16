@@ -1,0 +1,357 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="74" viewBox="0 316 256 74">
+  <style>
+      :root { color-scheme: light dark; }
+      .bg { fill:#f4f3ef; }
+      .panel { fill:#eceae5; }
+      .panel2 { fill:#e7e5df; }
+      .text { fill:#11110f; }
+      .muted { fill:#6e6d67; }
+      .line { stroke:#c9c7bf; }
+      .accent { fill:#11110f; }
+      .accentText { fill:#f4f3ef; }
+      @media (prefers-color-scheme: dark) {
+        .bg { fill:#111210; }
+        .panel { fill:#191a17; }
+        .panel2 { fill:#151613; }
+        .text { fill:#f0efe9; }
+        .muted { fill:#99988f; }
+        .line { stroke:#34352f; }
+        .accent { fill:#f0efe9; }
+        .accentText { fill:#111210; }
+      }
+      text { font-family: Arial, Helvetica, sans-serif; }
+
+      .matrix { font-weight:400; fill:#177d4e; }
+      .matrix text { font-family:"Courier New",monospace; font-size:15px; }
+      .matrix-head { fill:#168747; font-weight:700; }
+      .matrix-stream { animation-name:matrix-fall; animation-timing-function:linear; animation-iteration-count:infinite; }
+      .avatar-edge { fill:none; stroke:#fff; stroke-width:2; }
+      .avatar-ring { fill:none; stroke:#218b55; stroke-width:1; opacity:.42; }
+      @keyframes matrix-fall {
+        from { transform:translateY(-355px); }
+        to { transform:translateY(415px); }
+      }
+      @media (prefers-color-scheme: dark) {
+        .matrix { fill:#4ce877; }
+        .matrix-head { fill:#aaffb9; }
+        .avatar-ring { stroke:#64ee87; opacity:.43; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .matrix-stream { animation:none; }
+      }
+    </style>
+  <defs>
+    <clipPath id="hero-bounds">
+      <rect width="1280" height="390" rx="2" />
+    </clipPath>
+    <linearGradient id="matrix-contrast" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="white" stop-opacity=".16" />
+      <stop offset=".48" stop-color="white" stop-opacity=".21" />
+      <stop offset=".68" stop-color="white" stop-opacity=".38" />
+      <stop offset=".86" stop-color="white" stop-opacity=".72" />
+      <stop offset="1" stop-color="white" stop-opacity=".92" />
+    </linearGradient>
+    <mask id="matrix-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="390">
+      <rect width="1280" height="390" fill="url(#matrix-contrast)" />
+    </mask>
+  </defs>
+  <rect class="bg" width="1280" height="390" rx="2" />
+  <g class="matrix" clip-path="url(#hero-bounds)" mask="url(#matrix-mask)" aria-hidden="true">
+    <g class="matrix-static">
+      <text x="14" y="36" opacity="0.12">$</text>
+      <text x="14" y="57" opacity="0.21">L</text>
+      <text x="14" y="183" opacity="0.23">:</text>
+      <text x="14" y="204" opacity="0.17">D</text>
+      <text x="14" y="288" opacity="0.14">R</text>
+      <text x="14" y="330" opacity="0.09">K</text>
+      <text x="14" y="351" opacity="0.14">3</text>
+      <text x="39" y="15" opacity="0.19">=</text>
+      <text x="39" y="57" opacity="0.16">T</text>
+      <text x="39" y="183" opacity="0.16">7</text>
+      <text x="39" y="204" opacity="0.17">&lt;</text>
+      <text x="39" y="267" opacity="0.13">$</text>
+      <text x="39" y="288" opacity="0.10">K</text>
+      <text x="39" y="309" opacity="0.12">2</text>
+      <text x="39" y="351" opacity="0.20">J</text>
+      <text x="64" y="15" opacity="0.19">3</text>
+      <text x="64" y="57" opacity="0.16">U</text>
+      <text x="64" y="78" opacity="0.10">7</text>
+      <text x="64" y="141" opacity="0.21">A</text>
+      <text x="64" y="162" opacity="0.14">6</text>
+      <text x="64" y="267" opacity="0.20">6</text>
+      <text x="64" y="288" opacity="0.18">B</text>
+      <text x="64" y="351" opacity="0.21">Y</text>
+      <text x="64" y="372" opacity="0.22">!</text>
+      <text x="89" y="57" opacity="0.18">J</text>
+      <text x="89" y="78" opacity="0.13">O</text>
+      <text x="89" y="141" opacity="0.23">;</text>
+      <text x="89" y="162" opacity="0.16">8</text>
+      <text x="89" y="183" opacity="0.14">4</text>
+      <text x="89" y="204" opacity="0.20">L</text>
+      <text x="89" y="225" opacity="0.20">9</text>
+      <text x="89" y="267" opacity="0.18">C</text>
+      <text x="89" y="309" opacity="0.22">X</text>
+      <text x="114" y="78" opacity="0.11">Z</text>
+      <text x="114" y="120" opacity="0.21">@</text>
+      <text x="114" y="141" opacity="0.15">3</text>
+      <text x="114" y="204" opacity="0.23">@</text>
+      <text x="114" y="225" opacity="0.22">I</text>
+      <text x="114" y="246" opacity="0.21">J</text>
+      <text x="114" y="288" opacity="0.14">&lt;</text>
+      <text x="114" y="309" opacity="0.15">R</text>
+      <text x="114" y="372" opacity="0.20">K</text>
+      <text x="139" y="36" opacity="0.20">F</text>
+      <text x="139" y="57" opacity="0.14">;</text>
+      <text x="139" y="78" opacity="0.10">3</text>
+      <text x="139" y="120" opacity="0.16">L</text>
+      <text x="139" y="162" opacity="0.14">J</text>
+      <text x="139" y="183" opacity="0.12">&amp;</text>
+      <text x="139" y="204" opacity="0.18">E</text>
+      <text x="139" y="267" opacity="0.16">4</text>
+      <text x="139" y="309" opacity="0.15">&gt;</text>
+      <text x="139" y="330" opacity="0.22">F</text>
+      <text x="139" y="372" opacity="0.09">C</text>
+      <text x="164" y="15" opacity="0.19">X</text>
+      <text x="164" y="57" opacity="0.20">X</text>
+      <text x="164" y="99" opacity="0.14">-</text>
+      <text x="164" y="141" opacity="0.20">I</text>
+      <text x="164" y="162" opacity="0.20">O</text>
+      <text x="164" y="183" opacity="0.22">L</text>
+      <text x="164" y="204" opacity="0.13">O</text>
+      <text x="164" y="225" opacity="0.12">R</text>
+      <text x="164" y="246" opacity="0.18">F</text>
+      <text x="164" y="330" opacity="0.22">O</text>
+      <text x="164" y="351" opacity="0.12">O</text>
+      <text x="164" y="372" opacity="0.17">+</text>
+      <text x="189" y="15" opacity="0.16">H</text>
+      <text x="189" y="246" opacity="0.11">A</text>
+      <text x="189" y="309" opacity="0.11">$</text>
+      <text x="189" y="330" opacity="0.22">P</text>
+      <text x="189" y="351" opacity="0.18">Z</text>
+      <text x="214" y="57" opacity="0.20">&amp;</text>
+      <text x="214" y="78" opacity="0.19">&lt;</text>
+      <text x="214" y="120" opacity="0.20">B</text>
+      <text x="214" y="183" opacity="0.13">G</text>
+      <text x="214" y="204" opacity="0.10">P</text>
+      <text x="214" y="225" opacity="0.16">K</text>
+      <text x="214" y="267" opacity="0.19">I</text>
+      <text x="214" y="309" opacity="0.21">H</text>
+      <text x="214" y="372" opacity="0.18">B</text>
+      <text x="239" y="15" opacity="0.14">O</text>
+      <text x="239" y="36" opacity="0.12">+</text>
+      <text x="239" y="57" opacity="0.21">&gt;</text>
+      <text x="239" y="78" opacity="0.22">*</text>
+      <text x="239" y="99" opacity="0.21">E</text>
+      <text x="239" y="141" opacity="0.09">U</text>
+      <text x="239" y="183" opacity="0.14">P</text>
+      <text x="239" y="204" opacity="0.20">#</text>
+      <text x="239" y="246" opacity="0.21">S</text>
+      <text x="239" y="288" opacity="0.19">%</text>
+      <text x="239" y="330" opacity="0.11">Q</text>
+      <text x="239" y="351" opacity="0.09">9</text>
+      <text x="239" y="372" opacity="0.17">J</text>
+      <text x="264" y="15" opacity="0.19">-</text>
+      <text x="264" y="36" opacity="0.20">N</text>
+      <text x="264" y="78" opacity="0.21">Q</text>
+      <text x="264" y="99" opacity="0.14">1</text>
+      <text x="264" y="141" opacity="0.11">0</text>
+      <text x="264" y="162" opacity="0.14">1</text>
+      <text x="264" y="183" opacity="0.09">S</text>
+      <text x="264" y="204" opacity="0.14">C</text>
+      <text x="264" y="225" opacity="0.21">H</text>
+      <text x="264" y="330" opacity="0.19">L</text>
+      <text x="264" y="351" opacity="0.15">Y</text>
+    </g>
+    <g class="matrix-stream" transform="translate(0 -183)" style="animation-duration:10.19s;animation-delay:-0.53s">
+      <text class="matrix-glyph" x="16" y="0" opacity="0.06">&lt;</text>
+      <text class="matrix-glyph" x="16" y="19" opacity="0.07">B</text>
+      <text class="matrix-glyph" x="16" y="38" opacity="0.08">M</text>
+      <text class="matrix-glyph" x="16" y="57" opacity="0.10">D</text>
+      <text class="matrix-glyph" x="16" y="76" opacity="0.13">=</text>
+      <text class="matrix-glyph" x="16" y="95" opacity="0.17">G</text>
+      <text class="matrix-glyph" x="16" y="114" opacity="0.21">N</text>
+      <text class="matrix-glyph" x="16" y="133" opacity="0.26">+</text>
+      <text class="matrix-glyph" x="16" y="152" opacity="0.32">F</text>
+      <text class="matrix-glyph" x="16" y="171" opacity="0.38">O</text>
+      <text class="matrix-glyph" x="16" y="190" opacity="0.45">@</text>
+      <text class="matrix-glyph" x="16" y="209" opacity="0.52">D</text>
+      <text class="matrix-glyph" x="16" y="228" opacity="0.60">:</text>
+      <text class="matrix-glyph" x="16" y="247" opacity="0.68">5</text>
+      <text class="matrix-glyph" x="16" y="266" opacity="0.77">0</text>
+      <text class="matrix-head" x="16" y="285" opacity="0.86">4</text>
+    </g>
+    <g class="matrix-stream" transform="translate(0 -174)" style="animation-duration:12.15s;animation-delay:-10.68s">
+      <text class="matrix-glyph" x="41" y="0" opacity="0.06">7</text>
+      <text class="matrix-glyph" x="41" y="19" opacity="0.07">K</text>
+      <text class="matrix-glyph" x="41" y="38" opacity="0.10">6</text>
+      <text class="matrix-glyph" x="41" y="57" opacity="0.15">+</text>
+      <text class="matrix-glyph" x="41" y="76" opacity="0.21">Y</text>
+      <text class="matrix-glyph" x="41" y="95" opacity="0.29">:</text>
+      <text class="matrix-glyph" x="41" y="114" opacity="0.38">T</text>
+      <text class="matrix-glyph" x="41" y="133" opacity="0.48">C</text>
+      <text class="matrix-glyph" x="41" y="152" opacity="0.60">B</text>
+      <text class="matrix-glyph" x="41" y="171" opacity="0.72">Y</text>
+      <text class="matrix-head" x="41" y="190" opacity="0.86">B</text>
+    </g>
+    <g class="matrix-stream" transform="translate(0 -109)" style="animation-duration:7.23s;animation-delay:-0.03s">
+      <text class="matrix-glyph" x="66" y="0" opacity="0.06">G</text>
+      <text class="matrix-glyph" x="66" y="19" opacity="0.07">&amp;</text>
+      <text class="matrix-glyph" x="66" y="38" opacity="0.10">-</text>
+      <text class="matrix-glyph" x="66" y="57" opacity="0.14">I</text>
+      <text class="matrix-glyph" x="66" y="76" opacity="0.19">F</text>
+      <text class="matrix-glyph" x="66" y="95" opacity="0.25">T</text>
+      <text class="matrix-glyph" x="66" y="114" opacity="0.33">L</text>
+      <text class="matrix-glyph" x="66" y="133" opacity="0.41">3</text>
+      <text class="matrix-glyph" x="66" y="152" opacity="0.51">K</text>
+      <text class="matrix-glyph" x="66" y="171" opacity="0.62">&amp;</text>
+      <text class="matrix-glyph" x="66" y="190" opacity="0.73">I</text>
+      <text class="matrix-head" x="66" y="209" opacity="0.86">#</text>
+    </g>
+    <g class="matrix-stream" transform="translate(0 162)" style="animation-duration:10.88s;animation-delay:-8.51s">
+      <text class="matrix-glyph" x="91" y="0" opacity="0.06">U</text>
+      <text class="matrix-glyph" x="91" y="19" opacity="0.06">4</text>
+      <text class="matrix-glyph" x="91" y="38" opacity="0.08">5</text>
+      <text class="matrix-glyph" x="91" y="57" opacity="0.10">*</text>
+      <text class="matrix-glyph" x="91" y="76" opacity="0.12">B</text>
+      <text class="matrix-glyph" x="91" y="95" opacity="0.15">T</text>
+      <text class="matrix-glyph" x="91" y="114" opacity="0.18">2</text>
+      <text class="matrix-glyph" x="91" y="133" opacity="0.22">&gt;</text>
+      <text class="matrix-glyph" x="91" y="152" opacity="0.27">3</text>
+      <text class="matrix-glyph" x="91" y="171" opacity="0.31">E</text>
+      <text class="matrix-glyph" x="91" y="190" opacity="0.37">I</text>
+      <text class="matrix-glyph" x="91" y="209" opacity="0.43">:</text>
+      <text class="matrix-glyph" x="91" y="228" opacity="0.49">&gt;</text>
+      <text class="matrix-glyph" x="91" y="247" opacity="0.55">D</text>
+      <text class="matrix-glyph" x="91" y="266" opacity="0.62">X</text>
+      <text class="matrix-glyph" x="91" y="285" opacity="0.70">&gt;</text>
+      <text class="matrix-glyph" x="91" y="304" opacity="0.78">W</text>
+      <text class="matrix-head" x="91" y="323" opacity="0.86">U</text>
+    </g>
+    <g class="matrix-stream" transform="translate(0 -192)" style="animation-duration:6.70s;animation-delay:-1.89s">
+      <text class="matrix-glyph" x="116" y="0" opacity="0.06">=</text>
+      <text class="matrix-glyph" x="116" y="19" opacity="0.06">O</text>
+      <text class="matrix-glyph" x="116" y="38" opacity="0.08">W</text>
+      <text class="matrix-glyph" x="116" y="57" opacity="0.10">I</text>
+      <text class="matrix-glyph" x="116" y="76" opacity="0.12">6</text>
+      <text class="matrix-glyph" x="116" y="95" opacity="0.15">&lt;</text>
+      <text class="matrix-glyph" x="116" y="114" opacity="0.18">L</text>
+      <text class="matrix-glyph" x="116" y="133" opacity="0.22">J</text>
+      <text class="matrix-glyph" x="116" y="152" opacity="0.27">2</text>
+      <text class="matrix-glyph" x="116" y="171" opacity="0.31">+</text>
+      <text class="matrix-glyph" x="116" y="190" opacity="0.37">Z</text>
+      <text class="matrix-glyph" x="116" y="209" opacity="0.43">6</text>
+      <text class="matrix-glyph" x="116" y="228" opacity="0.49">+</text>
+      <text class="matrix-glyph" x="116" y="247" opacity="0.55">D</text>
+      <text class="matrix-glyph" x="116" y="266" opacity="0.62">&lt;</text>
+      <text class="matrix-glyph" x="116" y="285" opacity="0.70">T</text>
+      <text class="matrix-glyph" x="116" y="304" opacity="0.78">L</text>
+      <text class="matrix-head" x="116" y="323" opacity="0.86">6</text>
+    </g>
+    <g class="matrix-stream" transform="translate(0 235)" style="animation-duration:7.43s;animation-delay:-3.71s">
+      <text class="matrix-glyph" x="141" y="0" opacity="0.06">S</text>
+      <text class="matrix-glyph" x="141" y="19" opacity="0.07">+</text>
+      <text class="matrix-glyph" x="141" y="38" opacity="0.09">#</text>
+      <text class="matrix-glyph" x="141" y="57" opacity="0.12">S</text>
+      <text class="matrix-glyph" x="141" y="76" opacity="0.16">0</text>
+      <text class="matrix-glyph" x="141" y="95" opacity="0.20">$</text>
+      <text class="matrix-glyph" x="141" y="114" opacity="0.26">*</text>
+      <text class="matrix-glyph" x="141" y="133" opacity="0.32">H</text>
+      <text class="matrix-glyph" x="141" y="152" opacity="0.39">+</text>
+      <text class="matrix-glyph" x="141" y="171" opacity="0.47">H</text>
+      <text class="matrix-glyph" x="141" y="190" opacity="0.56">4</text>
+      <text class="matrix-glyph" x="141" y="209" opacity="0.65">N</text>
+      <text class="matrix-glyph" x="141" y="228" opacity="0.75">@</text>
+      <text class="matrix-head" x="141" y="247" opacity="0.86">2</text>
+    </g>
+    <g class="matrix-stream" transform="translate(0 -18)" style="animation-duration:6.06s;animation-delay:-3.96s">
+      <text class="matrix-glyph" x="166" y="0" opacity="0.06">Y</text>
+      <text class="matrix-glyph" x="166" y="19" opacity="0.07">S</text>
+      <text class="matrix-glyph" x="166" y="38" opacity="0.08">S</text>
+      <text class="matrix-glyph" x="166" y="57" opacity="0.10">O</text>
+      <text class="matrix-glyph" x="166" y="76" opacity="0.13">V</text>
+      <text class="matrix-glyph" x="166" y="95" opacity="0.16">/</text>
+      <text class="matrix-glyph" x="166" y="114" opacity="0.20">&amp;</text>
+      <text class="matrix-glyph" x="166" y="133" opacity="0.24">G</text>
+      <text class="matrix-glyph" x="166" y="152" opacity="0.29">F</text>
+      <text class="matrix-glyph" x="166" y="171" opacity="0.34">?</text>
+      <text class="matrix-glyph" x="166" y="190" opacity="0.40">:</text>
+      <text class="matrix-glyph" x="166" y="209" opacity="0.47">D</text>
+      <text class="matrix-glyph" x="166" y="228" opacity="0.54">/</text>
+      <text class="matrix-glyph" x="166" y="247" opacity="0.61">A</text>
+      <text class="matrix-glyph" x="166" y="266" opacity="0.69">$</text>
+      <text class="matrix-glyph" x="166" y="285" opacity="0.77">P</text>
+      <text class="matrix-head" x="166" y="304" opacity="0.86">K</text>
+    </g>
+    <g class="matrix-stream" transform="translate(0 243)" style="animation-duration:7.03s;animation-delay:-3.96s">
+      <text class="matrix-glyph" x="191" y="0" opacity="0.06">&lt;</text>
+      <text class="matrix-glyph" x="191" y="19" opacity="0.07">8</text>
+      <text class="matrix-glyph" x="191" y="38" opacity="0.10">T</text>
+      <text class="matrix-glyph" x="191" y="57" opacity="0.14">K</text>
+      <text class="matrix-glyph" x="191" y="76" opacity="0.19">%</text>
+      <text class="matrix-glyph" x="191" y="95" opacity="0.25">F</text>
+      <text class="matrix-glyph" x="191" y="114" opacity="0.33">$</text>
+      <text class="matrix-glyph" x="191" y="133" opacity="0.41">@</text>
+      <text class="matrix-glyph" x="191" y="152" opacity="0.51">&gt;</text>
+      <text class="matrix-glyph" x="191" y="171" opacity="0.62">F</text>
+      <text class="matrix-glyph" x="191" y="190" opacity="0.73">J</text>
+      <text class="matrix-head" x="191" y="209" opacity="0.86">C</text>
+    </g>
+    <g class="matrix-stream" transform="translate(0 183)" style="animation-duration:8.68s;animation-delay:-8.06s">
+      <text class="matrix-glyph" x="216" y="0" opacity="0.06">P</text>
+      <text class="matrix-glyph" x="216" y="19" opacity="0.07">0</text>
+      <text class="matrix-glyph" x="216" y="38" opacity="0.09">M</text>
+      <text class="matrix-glyph" x="216" y="57" opacity="0.13">E</text>
+      <text class="matrix-glyph" x="216" y="76" opacity="0.17">X</text>
+      <text class="matrix-glyph" x="216" y="95" opacity="0.23">-</text>
+      <text class="matrix-glyph" x="216" y="114" opacity="0.29">L</text>
+      <text class="matrix-glyph" x="216" y="133" opacity="0.36">R</text>
+      <text class="matrix-glyph" x="216" y="152" opacity="0.45">2</text>
+      <text class="matrix-glyph" x="216" y="171" opacity="0.54">!</text>
+      <text class="matrix-glyph" x="216" y="190" opacity="0.64">A</text>
+      <text class="matrix-glyph" x="216" y="209" opacity="0.74">8</text>
+      <text class="matrix-head" x="216" y="228" opacity="0.86">;</text>
+    </g>
+    <g class="matrix-stream" transform="translate(0 -137)" style="animation-duration:11.58s;animation-delay:-6.67s">
+      <text class="matrix-glyph" x="241" y="0" opacity="0.06">/</text>
+      <text class="matrix-glyph" x="241" y="19" opacity="0.06">M</text>
+      <text class="matrix-glyph" x="241" y="38" opacity="0.08">Z</text>
+      <text class="matrix-glyph" x="241" y="57" opacity="0.10">M</text>
+      <text class="matrix-glyph" x="241" y="76" opacity="0.12">K</text>
+      <text class="matrix-glyph" x="241" y="95" opacity="0.15">5</text>
+      <text class="matrix-glyph" x="241" y="114" opacity="0.18">P</text>
+      <text class="matrix-glyph" x="241" y="133" opacity="0.22">#</text>
+      <text class="matrix-glyph" x="241" y="152" opacity="0.27">2</text>
+      <text class="matrix-glyph" x="241" y="171" opacity="0.31">/</text>
+      <text class="matrix-glyph" x="241" y="190" opacity="0.37">9</text>
+      <text class="matrix-glyph" x="241" y="209" opacity="0.43">U</text>
+      <text class="matrix-glyph" x="241" y="228" opacity="0.49">G</text>
+      <text class="matrix-glyph" x="241" y="247" opacity="0.55">U</text>
+      <text class="matrix-glyph" x="241" y="266" opacity="0.62">*</text>
+      <text class="matrix-glyph" x="241" y="285" opacity="0.70">V</text>
+      <text class="matrix-glyph" x="241" y="304" opacity="0.78">&gt;</text>
+      <text class="matrix-head" x="241" y="323" opacity="0.86">C</text>
+    </g>
+    <g class="matrix-stream" transform="translate(0 209)" style="animation-duration:11.76s;animation-delay:-3.10s">
+      <text class="matrix-glyph" x="266" y="0" opacity="0.06">M</text>
+      <text class="matrix-glyph" x="266" y="19" opacity="0.07">&lt;</text>
+      <text class="matrix-glyph" x="266" y="38" opacity="0.08">?</text>
+      <text class="matrix-glyph" x="266" y="57" opacity="0.10">5</text>
+      <text class="matrix-glyph" x="266" y="76" opacity="0.13">J</text>
+      <text class="matrix-glyph" x="266" y="95" opacity="0.16">/</text>
+      <text class="matrix-glyph" x="266" y="114" opacity="0.20">$</text>
+      <text class="matrix-glyph" x="266" y="133" opacity="0.24">X</text>
+      <text class="matrix-glyph" x="266" y="152" opacity="0.29">X</text>
+      <text class="matrix-glyph" x="266" y="171" opacity="0.34">0</text>
+      <text class="matrix-glyph" x="266" y="190" opacity="0.40">K</text>
+      <text class="matrix-glyph" x="266" y="209" opacity="0.47">O</text>
+      <text class="matrix-glyph" x="266" y="228" opacity="0.54">2</text>
+      <text class="matrix-glyph" x="266" y="247" opacity="0.61">#</text>
+      <text class="matrix-glyph" x="266" y="266" opacity="0.69">Z</text>
+      <text class="matrix-glyph" x="266" y="285" opacity="0.77">3</text>
+      <text class="matrix-head" x="266" y="304" opacity="0.86">&gt;</text>
+    </g>
+  </g>
+  <line class="line" x1="48" y1="382" x2="1232" y2="382" />
+  <rect class="accent" x="48" y="326" width="188" height="40" rx="0" />
+  <text class="accentText" x="68" y="352" font-size="13" font-weight="700" letter-spacing="1.2">UNFOLDED.TOOLS ↗</text>
+</svg>

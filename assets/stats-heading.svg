@@ -24,7 +24,7 @@
     </style>
     
 <rect class="bg" width="1280" height="154"/>
-<text class="muted" x="0" y="27" font-size="13" font-weight="700" letter-spacing="1.8">[ UNFOLDED.TOOLS — LIVE STATISTICS ]</text>
-<text class="text" x="0" y="86" font-size="46" font-weight="700" letter-spacing="-1.7">A growing library for the Remote ecosystem.</text>
-<line class="line" x1="0" y1="126" x2="1280" y2="126"/>
+<text class="muted" x="48" y="27" font-size="13" font-weight="700" letter-spacing="1.8">[ UNFOLDED.TOOLS + GITHUB — LIVE STATISTICS ]</text>
+<text class="text" x="48" y="86" font-size="46" font-weight="700" letter-spacing="-1.7">A growing library for the Remote ecosystem.</text>
+<line class="line" x1="48" y1="126" x2="1232" y2="126"/>
 </svg>

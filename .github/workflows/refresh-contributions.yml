@@ -1,0 +1,373 @@
+name: Refresh 3D contribution calendar
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+  pull-requests: read
+  discussions: read
+
+concurrency:
+  group: contribution-calendar
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 10
+    steps:
+      - name: Check out default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Generate contribution calendar
+        env:
+          PROFILE_USERNAME: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 - --username "$PROFILE_USERNAME" --output assets/contributions-3d.svg <<'PY'
+          #!/usr/bin/env python3
+          """Build a public-repository-only GitHub contribution graph.
+
+          The mixed public-facing profile calendar is never used. Every contribution
+          must have an explicitly PUBLIC repository and must not be restricted.
+          Each API page is consumed, or the job fails without replacing the graph.
+          """
+          import argparse
+          from collections import Counter
+          from datetime import date, datetime, timedelta, timezone
+          from html import escape
+          import json
+          import math
+          import os
+          from pathlib import Path
+          import re
+          from urllib.request import Request, urlopen
+
+          API = os.environ.get('GITHUB_GRAPHQL_URL', 'https://api.github.com/graphql')
+          PAGE_INFO = 'pageInfo { hasNextPage endCursor }'
+          VISIBILITY = 'visibility'
+          COMMIT_QUERY = '''
+          query PublicCommitGroups($login: String!, $from: DateTime!, $to: DateTime!) {
+            user(login: $login) {
+              contributionsCollection(from: $from, to: $to) {
+                commitContributionsByRepository(maxRepositories: 100) {
+                  repository { visibility }
+                  contributions(first: 32) {
+                    nodes { occurredAt commitCount isRestricted }
+                    pageInfo { hasNextPage }
+                  }
+                }
+              }
+            }
+          }
+          '''
+
+          def graphql(query, variables):
+              token = os.environ.get('GITHUB_TOKEN')
+              if not token:
+                  raise RuntimeError('GITHUB_TOKEN is required to fetch public contributions')
+              payload = json.dumps({'query': query, 'variables': variables}).encode('utf-8')
+              request = Request(API, data=payload, headers={
+                  'Authorization': f'Bearer {token}',
+                  'Content-Type': 'application/json',
+                  'Accept': 'application/json',
+                  'User-Agent': 'public-contribution-calendar',
+              })
+              with urlopen(request, timeout=45) as response:
+                  result = json.load(response)
+              if result.get('errors'):
+                  # Never log returned contribution metadata or authorization tokens.
+                  messages = '; '.join(str(error.get('message', 'unknown GraphQL error')) for error in result['errors'])
+                  raise RuntimeError(f'GitHub GraphQL request failed: {messages}')
+              if not result.get('data', {}).get('user'):
+                  raise RuntimeError('GitHub user or data is unavailable')
+              return result['data']['user']
+
+
+          def utc_date(timestamp):
+              return datetime.fromisoformat(timestamp.replace('Z', '+00:00')).astimezone(timezone.utc).date()
+
+
+          def window_vars(username, start, end):
+              return {'login': username, 'from': start.isoformat() + 'T00:00:00Z',
+                      'to': end.isoformat() + 'T23:59:59Z'}
+
+
+          def public_repository(repo):
+              # Explicit PUBLIC only: INTERNAL and PRIVATE are always excluded, as are
+              # null repositories, missing visibility, or other unknown values.
+              return isinstance(repo, dict) and repo.get('visibility') == 'PUBLIC'
+
+
+          def add_contribution(counts, repo, node, count, start, end, timestamp_key='occurredAt'):
+              if not public_repository(repo) or node.get('isRestricted') is not False:
+                  return
+              if not isinstance(count, int) or count < 0:
+                  raise ValueError('Public contribution count is invalid')
+              day = utc_date(node[timestamp_key])
+              if start <= day <= end:
+                  counts[day] += count
+
+
+          def fetch_commits(counts, username, start, end, request_fn=graphql):
+              groups = request_fn(COMMIT_QUERY, window_vars(username, start, end))[
+                  'contributionsCollection']['commitContributionsByRepository']
+              # The group list is not cursor-paginated. Split date windows when it
+              # reaches its limit, or a public group's daily connection is truncated.
+              truncated = len(groups) >= 100 or any(
+                  public_repository(group.get('repository')) and group['contributions']['pageInfo']['hasNextPage']
+                  for group in groups
+              )
+              if truncated:
+                  if start == end:
+                      raise RuntimeError('A single day exceeds the commit group limit; refusing to publish a partial total')
+                  mid = start + (end - start) // 2
+                  fetch_commits(counts, username, start, mid, request_fn)
+                  fetch_commits(counts, username, mid + timedelta(days=1), end, request_fn)
+                  return
+              for group in groups:
+                  repo = group.get('repository')
+                  if not public_repository(repo):
+                      continue
+                  for node in group['contributions']['nodes']:
+                      if node is not None:
+                          add_contribution(counts, repo, node, node.get('commitCount'), start, end)
+
+
+          def descend(node, keys):
+              for key in keys:
+                  if not isinstance(node, dict):
+                      return None
+                  node = node.get(key)
+              return node
+
+
+          def fetch_collection(counts, username, start, end, field, selection, repo_path, request_fn=graphql):
+              query = ('query PublicContributions($login: String!, $from: DateTime!, $to: DateTime!, $cursor: String) {'
+                       'user(login: $login) { contributionsCollection(from: $from, to: $to) { '
+                       f'{field}(first: 100, after: $cursor) {{ nodes {{ occurredAt isRestricted {selection} }} {PAGE_INFO} }}'
+                       '} } }')
+              variables = window_vars(username, start, end)
+              cursor = None
+              while True:
+                  response = request_fn(query, {**variables, 'cursor': cursor})['contributionsCollection'][field]
+                  for node in response['nodes']:
+                      if node is not None:
+                          add_contribution(counts, descend(node, repo_path), node, 1, start, end)
+                  info = response['pageInfo']
+                  if not info['hasNextPage']:
+                      return
+                  if not info['endCursor'] or info['endCursor'] == cursor:
+                      raise RuntimeError(f'Invalid pagination for {field}')
+                  cursor = info['endCursor']
+
+
+          def fetch_discussions(counts, username, start, end, request_fn=graphql):
+              # GitHub exposes discussions and marked answers separately from the
+              # ContributionsCollection. Include visible standalone public repositories.
+              specs = [
+                  ('repositoryDiscussions', '', 'createdAt repository { visibility isFork }', ('repository',)),
+                  ('repositoryDiscussionComments', ', onlyAnswers: true',
+                   'createdAt isAnswer discussion { repository { visibility isFork } }',
+                   ('discussion', 'repository')),
+              ]
+              for field, additional, selection, path in specs:
+                  query = ('query PublicDiscussions($login: String!, $cursor: String) { user(login: $login) {'
+                           f'{field}(first: 100, after: $cursor{additional}) {{ nodes {{ {selection} }} {PAGE_INFO} }}'
+                           '} }')
+                  cursor = None
+                  while True:
+                      result = request_fn(query, {'login': username, 'cursor': cursor})[field]
+                      for node in result['nodes']:
+                          repo = descend(node, path)
+                          if not node or not public_repository(repo) or repo.get('isFork') is not False:
+                              continue
+                          if field == 'repositoryDiscussionComments' and node.get('isAnswer') is not True:
+                              continue
+                          day = utc_date(node['createdAt'])
+                          if start <= day <= end:
+                              counts[day] += 1
+                      info = result['pageInfo']
+                      if not info['hasNextPage']:
+                          break
+                      if not info['endCursor'] or info['endCursor'] == cursor:
+                          raise RuntimeError(f'Invalid pagination for {field}')
+                      cursor = info['endCursor']
+
+
+          def fetch_public_calendar(username, end=None, request_fn=graphql):
+              if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}', username):
+                  raise ValueError('Invalid GitHub username')
+              end = end or datetime.now(timezone.utc).date()
+              start = end - timedelta(days=364)
+              counts = Counter({start + timedelta(days=i): 0 for i in range(365)})
+              # Commit nodes are aggregated per day per repository: a 28-day
+              # window never exceeds the 32 daily nodes fetched for each repository.
+              chunk = start
+              while chunk <= end:
+                  last = min(end, chunk + timedelta(days=27))
+                  fetch_commits(counts, username, chunk, last, request_fn)
+                  chunk = last + timedelta(days=1)
+              specs = [
+                  ('issueContributions', 'issue { repository { visibility } }', ('issue', 'repository')),
+                  ('pullRequestContributions', 'pullRequest { repository { visibility } }', ('pullRequest', 'repository')),
+                  ('pullRequestReviewContributions', 'repository { visibility }', ('repository',)),
+                  ('repositoryContributions', 'repository { visibility }', ('repository',)),
+              ]
+              for field, selection, repo_path in specs:
+                  fetch_collection(counts, username, start, end, field, selection, repo_path, request_fn)
+              fetch_discussions(counts, username, start, end, request_fn)
+              peak = max(counts.values(), default=0)
+              # Derive activity color levels from the PUBLIC dataset, never the mixed
+              # profile graph's colors, which can reveal relative private activity.
+              return [(day, count, 0 if count == 0 else min(4, max(1, math.ceil(4 * count / peak))))
+                      for day, count in sorted(counts.items())]
+
+
+          def shade(hex_color, factor):
+              rgb = [int(hex_color[i:i + 2], 16) for i in (1, 3, 5)]
+              return '#' + ''.join(f'{max(0, min(255, round(v * factor))):02x}' for v in rgb)
+
+
+          def render_svg(days, username):
+              first, last = days[0][0], days[-1][0]
+              start = first - timedelta(days=(first.weekday() + 1) % 7)
+              total = sum(day[1] for day in days)
+              active = sum(day[1] > 0 for day in days)
+              peak = max(day[1] for day in days)
+              light = ['#e1e4e0', '#9be9a8', '#40c463', '#30a14e', '#216e39']
+              dark = ['#292d29', '#0e4429', '#006d32', '#26a641', '#39d353']
+
+              def palette_rules(colors):
+                  return '\n'.join(f'.level-{i}-top{{fill:{c}}}.level-{i}-front{{fill:{shade(c,.78)}}}.level-{i}-side{{fill:{shade(c,.64)}}}' for i, c in enumerate(colors))
+
+              # Axonometric projection: the x-axis is weeks, the diagonal axis weekdays.
+              # Peak height is logarithmically compressed so a few very high-volume days
+              # do not obscure the rest of the year.
+              # Align the plot (including weekday labels) with the hero's 48px margins.
+              padding, right_edge = 48.0, 1280.0 - 48.0
+              origin_x, origin_y = padding + 107.0, 254
+              dy_week = 1.28
+              dx_day, dy_day = -11.0, 10.4
+              positions = [((day - start).days // 7, (day - start).days % 7, day, count, level)
+                           for day, count, level in days]
+              # Fit the rightmost actual bar exactly inside the right inset, including
+              # partial final calendar weeks rather than assuming a fixed week count.
+              dx_week = min((right_edge - origin_x - dx_day * d) / (w + .80)
+                            for w, d, _, _, _ in positions)
+
+              def point(w, d, z=0):
+                  return (origin_x + dx_week * w + dx_day * d, origin_y + dy_week * w + dy_day * d - z)
+
+              def polygon(points, css):
+                  coordinates = ' '.join(f'{x:.2f},{y:.2f}' for x, y in points)
+                  return f'<polygon class="{css}" points="{coordinates}"/>'
+
+              def height(count):
+                  return 2.8 if not count else 4 + 97 * math.log1p(count) / max(1.0, math.log1p(peak))
+
+              def cell(w, d, date_value, count, level):
+                  h = height(count)
+                  a, b, c, e = (point(w, d), point(w + .80, d), point(w + .80, d + .80), point(w, d + .80))
+                  at, bt, ct, et = (point(w, d, h), point(w + .80, d, h), point(w + .80, d + .80, h), point(w, d + .80, h))
+                  label = f'{date_value.isoformat()}: {count:,} contribution' + ('' if count == 1 else 's')
+                  return (f'<g><title>{escape(label)}</title>'
+                          + polygon([et, ct, c, e], f'level-{level}-front')
+                          + polygon([bt, ct, c, b], f'level-{level}-side')
+                          + polygon([at, bt, ct, et], f'level-{level}-top') + '</g>')
+
+              # Draw back-to-front so near faces properly occlude more distant cells.
+              bar_markup = '\n'.join(cell(*row) for row in sorted(positions, key=lambda a: point(a[0], a[1])[1]))
+              date_range = f'{first:%b} {first.day}, {first.year} – {last:%b} {last.day}, {last.year}'
+              weeks = max(x[0] for x in positions) + 1
+              labels = []
+              for month_day, _, _ in days:
+                  if month_day != first and month_day.day != 1:
+                      continue
+                  w = (month_day - start).days // 7
+                  # Avoid a duplicate label when the year starts immediately before a new month.
+                  if labels and w - labels[-1][0] < 2:
+                      continue
+                  labels.append((w, month_day.strftime('%b')))
+              month_markup = []
+              for w, label in labels:
+                  x, y = point(w + .35, 7.3)
+                  month_markup.append(f'<text class="muted" x="{x:.2f}" y="{y+17:.2f}" font-size="12" font-weight="700" text-anchor="middle">{label}</text>')
+              weekday_markup = []
+              for d, label in [(0,'Sun'),(2,'Tue'),(4,'Thu'),(6,'Sat')]:
+                  _, y = point(-.38, d + .4)
+                  weekday_markup.append(f'<text class="muted" x="{padding:.2f}" y="{y+2:.2f}" font-size="11.5" text-anchor="start">{label}</text>')
+              # Legend at the bottom, separated from the final month labels.
+              legend = []
+              for i in range(5):
+                  legend.append(f'<rect class="level-{i}-top" x="{1107+i*19}" y="446" width="15" height="15" rx="2"/>')
+              title = f'{total:,} GitHub contributions in the last year'
+              description = f'{date_range}; {active} active days; peak {peak:,} contributions in one day. Each raised cell is one day with logarithmic height; colors reflect public-only daily activity levels.'
+              return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="483" viewBox="0 0 1280 483" role="img" aria-labelledby="calendar-title calendar-desc">
+          <title id="calendar-title">{escape(title)}</title>
+          <desc id="calendar-desc">{escape(description)}</desc>
+          <style>
+          :root{{color-scheme:light dark}}
+          .bg{{fill:#f4f3ef}}.text{{fill:#11110f}}.muted{{fill:#6e6d67}}.line{{stroke:#c9c7bf}}
+          text{{font-family:Arial,Helvetica,sans-serif}}
+          {palette_rules(light)}
+          @media (prefers-color-scheme: dark) {{
+          .bg{{fill:#111210}}.text{{fill:#f0efe9}}.muted{{fill:#99988f}}.line{{stroke:#34352f}}
+          {palette_rules(dark)}
+          }}
+          </style>
+          <rect class="bg" width="1280" height="483"/>
+          <text class="muted" x="48" y="27" font-size="13" font-weight="700" letter-spacing="1.8">[ GITHUB — CONTRIBUTION ACTIVITY ]</text>
+          <text class="text" x="48" y="86" font-size="46" font-weight="700" letter-spacing="-1.7">Contributions.</text>
+          <text class="text" x="1232" y="75" font-size="30" font-weight="700" text-anchor="end">{total:,} contributions</text>
+          <text class="muted" x="1232" y="104" font-size="16" text-anchor="end">{escape(date_range)}</text>
+          <line class="line" x1="48" y1="126" x2="1232" y2="126"/>
+          {''.join(weekday_markup)}
+          {bar_markup}
+          {''.join(month_markup)}
+          <line class="line" x1="48" y1="430" x2="1232" y2="430"/>
+          <text class="muted" x="48" y="457" font-size="14" font-weight="700">{active:,} active days</text>
+          <text class="muted" x="1096" y="457" font-size="12" text-anchor="end">Less</text>
+          {''.join(legend)}
+          <text class="muted" x="1232" y="457" font-size="12" text-anchor="end">More</text>
+          </svg>
+          '''
+
+
+          def main():
+              parser = argparse.ArgumentParser(description=__doc__)
+              parser.add_argument('--username', default='jstnjx')
+              parser.add_argument('--output', type=Path, default=Path('assets/contributions-3d.svg'))
+              args = parser.parse_args()
+              days = fetch_public_calendar(args.username)
+              svg = render_svg(days, args.username)
+              args.output.parent.mkdir(parents=True, exist_ok=True)
+              tmp = args.output.with_name(args.output.name + '.tmp')
+              tmp.write_text(svg, encoding='utf-8')
+              tmp.replace(args.output)
+              print(f'{args.username}: {sum(d[1] for d in days):,} public contributions across {len(days)} calendar days; wrote {args.output}')
+
+
+          if __name__ == '__main__':
+              main()
+          PY
+
+      - name: Commit refreshed calendar
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/contributions-3d.svg
+          if git diff --cached --quiet; then
+            echo "Calendar is unchanged."
+            exit 0
+          fi
+          git commit -m "Refresh 3D contribution calendar"
+          git push origin "HEAD:$DEFAULT_BRANCH"
