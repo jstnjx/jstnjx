@@ -14,7 +14,7 @@
       .accentText { fill:#f4f3ef; }
       @media (prefers-color-scheme: dark) {
         .bg { fill:#111210; }
-        .project-logo-bg { fill:none; }
+        .project-logo-bg { fill:#333; }
         .panel { fill:#191a17; }
         .panel2 { fill:#151613; }
         .text { fill:#f0efe9; }
