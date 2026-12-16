@@ -8,66 +8,14 @@
 <img src="./assets/stats-heading.svg" width="100%" alt="Unfolded.Tools and GitHub — Live Statistics">
 
 
-<table width="100%" align="center">
-<tr>
-  <td colspan="3" width="600" align="center" nowrap>
-    <sub><b>DOWNLOADS</b></sub><br>
-    <a href="https://unfolded.tools/">
-      <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Funfolded.tools%2Fapi%2Fstats&query=%24.totalDownloads&label=%20&labelColor=ededE8&color=11110f&style=for-the-badge&cacheSeconds=3600" alt="Downloads">
-    </a>
-  </td>
-  <td colspan="3" width="600" align="center" nowrap>
-    <sub><b>CUSTOM&nbsp;ICONS</b></sub><br>
-    <a href="https://unfolded.tools/community-icons">
-      <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Funfolded.tools%2Fapi%2Fstats&query=%24.savedCustoms&label=%20&labelColor=ededE8&color=11110f&style=for-the-badge&cacheSeconds=3600" alt="Custom Icons">
-    </a>
-  </td>
-  <td colspan="3" width="600" align="center" nowrap>
-    <sub><b>COMMUNITY&nbsp;ICONS</b></sub><br>
-    <a href="https://unfolded.tools/community-icons">
-      <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Funfolded.tools%2Fapi%2Fstats&query=%24.uploadedCommunityIcons&label=%20&labelColor=ededE8&color=11110f&style=for-the-badge&cacheSeconds=3600" alt="Community Icons">
-    </a>
-  </td>
-  <td colspan="3" width="600" align="center" nowrap>
-    <sub><b>APP&nbsp;ICONS</b></sub><br>
-    <a href="https://unfolded.tools/app-icons">
-      <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Funfolded.tools%2Fapi%2Fstats&query=%24.totalAppIcons&label=%20&labelColor=ededE8&color=11110f&style=for-the-badge&cacheSeconds=3600" alt="App Icons">
-    </a>
-  </td>
-  <td colspan="3" width="600" align="center" nowrap>
-    <sub><b>TV&nbsp;CHANNEL&nbsp;LOGOS</b></sub><br>
-    <a href="https://unfolded.tools/tv-channels">
-      <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Funfolded.tools%2Fapi%2Fstats&query=%24.tvChannelLogos&label=%20&labelColor=ededE8&color=11110f&style=for-the-badge&cacheSeconds=3600" alt="TV Channel Logos">
-    </a>
-  </td>
-</tr>
-<tr>
-  <td colspan="5" width="1000" align="center" nowrap>
-    <sub><b>FOLLOWERS</b></sub><br>
-    <a href="https://github.com/jstnjx?tab=followers">
-      <img src="https://img.shields.io/github/followers/jstnjx?label=%20&labelColor=ededE8&color=11110f&style=for-the-badge&cacheSeconds=3600" alt="GitHub Followers">
-    </a>
-  </td>
-  <td colspan="5" width="1000" align="center" nowrap>
-    <sub><b>STARS</b></sub><br>
-    <a href="https://github.com/jstnjx?tab=repositories&type=source">
-      <img src="https://img.shields.io/github/stars/jstnjx?affiliations=OWNER&label=%20&labelColor=ededE8&color=11110f&style=for-the-badge&cacheSeconds=3600" alt="GitHub Repository Stars">
-    </a>
-  </td>
-  <td colspan="5" width="1000" align="center" nowrap>
-    <sub><b>COMMITS</b></sub><br>
-    <a href="https://github.com/search?q=author%3Ajstnjx&type=commits">
-      <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Dauthor%253Ajstnjx%26per_page%3D1&query=%24.total_count&label=%20&labelColor=ededE8&color=11110f&style=for-the-badge&cacheSeconds=3600" alt="Commits">
-    </a>
-  </td>
-</tr>
-</table>
+<div align="center"><a href="https://unfolded.tools/"><img src="./assets/stats-downloads.svg" width="20%" align="top" alt="DOWNLOADS"></a><a href="https://unfolded.tools/community-icons"><img src="./assets/stats-custom-icons.svg" width="20%" align="top" alt="Custom Icons"></a><a href="https://unfolded.tools/community-icons"><img src="./assets/stats-community-icons.svg" width="20%" align="top" alt="Community Icons"></a><a href="https://unfolded.tools/app-icons"><img src="./assets/stats-app-icons.svg" width="20%" align="top" alt="App Icons"></a><a href="https://unfolded.tools/tv-channels"><img src="./assets/stats-tv-channel-logos.svg" width="20%" align="top" alt="TV Channel Logos"></a></div>
+<div align="center"><a href="https://github.com/jstnjx?tab=followers"><img src="./assets/stats-followers.svg" width="33%" align="top" alt="GitHub Followers"></a><a href="https://github.com/jstnjx?tab=repositories&type=source"><img src="./assets/stats-stars.svg" width="34%" align="top" alt="GitHub Repository Stars"></a><a href="https://github.com/search?q=author%3Ajstnjx+is%3Apublic&type=commits"><img src="./assets/stats-commits.svg" width="33%" align="top" alt="Commits"></a></div>
 
 
 <br><br>
 
 <a href="https://github.com/jstnjx">
-<img src="./assets/contributions-3d.svg" width="100%" alt="GitHub 3D contribution calendar showing daily activity over the last year">
+<img src="./assets/contributions-3d-088adb49b0eafc3d.svg" width="100%" alt="GitHub 3D contribution calendar showing daily activity over the last year">
 </a>
 
 <br><br>

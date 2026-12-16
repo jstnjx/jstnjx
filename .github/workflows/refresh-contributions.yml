@@ -358,16 +358,44 @@ jobs:
               main()
           PY
 
+      - name: Publish cache-safe calendar reference
+        run: |
+          python3 - <<'PY'
+          """Publish a unique image URL and update the relative README image path."""
+          import hashlib
+          import re
+          from pathlib import Path
+
+          source = Path("assets/contributions-3d.svg")
+          readme = Path("README.md")
+          data = source.read_bytes()
+          digest = hashlib.sha256(data).hexdigest()[:16]
+          target = source.with_name(f"contributions-3d-{digest}.svg")
+          pattern = r'(?<=src=")\./assets/contributions-3d(?:-[a-f0-9]{16})?\.svg(?=")'
+          original = readme.read_text(encoding="utf-8")
+          updated, count = re.subn(pattern, f"./{target.as_posix()}", original)
+          if count != 1:
+              raise RuntimeError(f"Expected one contributions image in README.md; found {count}")
+          target.write_bytes(data)
+          if updated != original:
+              readme.write_text(updated, encoding="utf-8")
+          for obsolete in source.parent.glob("contributions-3d-*.svg"):
+              if obsolete != target and re.fullmatch(r"contributions-3d-[a-f0-9]{16}\.svg", obsolete.name):
+                  obsolete.unlink()
+          print(f"Published {target}; README points to its content-specific URL.")
+          PY
+
       - name: Commit refreshed calendar
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/contributions-3d.svg
+          git add -A -- README.md assets/contributions-3d.svg 'assets/contributions-3d-*.svg'
           if git diff --cached --quiet; then
             echo "Calendar is unchanged."
             exit 0
           fi
           git commit -m "Refresh 3D contribution calendar"
+          git pull --rebase origin "$DEFAULT_BRANCH"
           git push origin "HEAD:$DEFAULT_BRANCH"

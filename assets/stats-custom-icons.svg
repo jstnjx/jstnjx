@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="100" viewBox="0 0 256 100" role="img" aria-labelledby="custom-icons-title">
+<title id="custom-icons-title">Custom Icons: 231</title>
+<style>
+  :root { color-scheme: light dark; }
+  .bg { fill:#f4f3ef; }
+  .number { fill:#11110f; }
+  .label { fill:#6e6d67; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill:#111210; }
+    .number { fill:#f0efe9; }
+    .label { fill:#99988f; }
+  }
+  text { font-family:Arial,Helvetica,sans-serif; text-anchor:middle; }
+</style>
+<rect class="bg" width="256" height="100"/>
+<text class="label" x="128" y="28" font-size="13" font-weight="700" letter-spacing="1.25">CUSTOM ICONS</text>
+<text class="number" x="128" y="68" font-size="34" font-weight="700" letter-spacing="-1">231</text>
+</svg>
