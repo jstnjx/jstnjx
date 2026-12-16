@@ -3,6 +3,8 @@
     <style>
       :root { color-scheme: light dark; }
       .bg { fill:#f4f3ef; }
+      .project-logo-bg { fill:#333; }
+      .project-logo-glyph { fill:#f0efe9; }
       .panel { fill:#eceae5; }
       .panel2 { fill:#e7e5df; }
       .text { fill:#11110f; }
@@ -12,6 +14,7 @@
       .accentText { fill:#f4f3ef; }
       @media (prefers-color-scheme: dark) {
         .bg { fill:#111210; }
+        .project-logo-bg { fill:none; }
         .panel { fill:#191a17; }
         .panel2 { fill:#151613; }
         .text { fill:#f0efe9; }
@@ -25,6 +28,7 @@
     
 <rect class="bg" width="620" height="222"/>
 <line class="line" x1="0" y1="1" x2="620" y2="1"/>
+<rect class="project-logo-bg" x="17" y="11" width="46" height="46" rx="9"/>
 <clipPath id="project-logo-clip"><rect x="18" y="12" width="44" height="44" rx="8"/></clipPath><image x="18" y="12" width="44" height="44" preserveAspectRatio="xMidYMid meet" clip-path="url(#project-logo-clip)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAAAAAB5Gfe6AAAEtUlEQVR42u3d72vVZRjH8euMmjVbHiuOa+BWZvagNSP7BYIGltNW2KIH/TZrUlJzUFqamC2MHDk2xjCKZoQGls4gSkYsIhc2ZVG4pdWiY6zaQFuzTq3Z4f7EmuWmm+7sfH9ccH1e/8H15uY8OF/u6xYiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiJSZsLU629f8tS66tViT86CtTvaj2JQQmyJ3vHqQQx1SAy5qLTpb5wkLmbc+p4DYDVA9spOAGYDXFDZD9gNkPVSEjAc4LHfATizAWbtB+DsnoCqwfGtBij8DnCA2QBPAHCwG2Ab4ACzAWIHAAe7AQoSgIPdAHMAB9gNMH+s8yNufH7EDZx/cwEKAAfDAWJ/wsFwgMg3cLAcYDsAywGWA85ygELAwXCASCccLAeoBWA5wLWAMx3gWzhYDlAGwHKA85JwpgNUw/YJiAHOdIA62D4BURgP8LzxABk9xgPcBeMBPjEeIBfGA6ywHqDVeIAcGA+wxHqABusBuo0HuBzGA9xvPUCd9QDNxgNEuo0HiMF4gFnWAyyyHmCZ9QDrrAeosR5gs/UAW5UEyJoYjqwGJQHakQhD3y8dSgL8iJB8rSRAG8JxdI+SAC0Ix+GdSgI0IhydNUoCbEE4DpYpCVCJcOwpUhJgGcLx7iVKAsxHOGojSR0BpiEc5dKlI8BZvQhFkZo/RfchFFOlVkmATQhDt54PI/ciDLtELlMSIA9heFpEunQEkDhCcI2IvKMkwGsI3pEMEXlQSYCFCN42EZGYkgAT+hC4EhmwT0cAaUDQ+s+VAeVKAixE0HbIv6YoCZDRg4DNk0Ef6QggVQjWz3LcIiUB8hGsNXJc5LCOANKIQE2W/6xREuBGBOl1+V+2kgDSCofA5MsJVUoC3ITgbJUholquzX0KhyA4IFeG2gCoCFCIoNTIMOf0Kbk6uwVBcPgrS4ZbCqgIMMnBIQCL5WRtSq7PPwL/ObTIKa7SskChGc73+ZE/8tc5FQFyAAeflclIOpQsUbnb5wIOTTKiK7Ss0dkMPzkkzpeRlWpZpHQAzsf5cYOM5k1ARYApx+D8m/9RGd2XSpapXQc4v+avkdOI/qpknV6JPwUcsFNOa7qWhYqlfhRwwMdeHr64+Kjc+wIOaJEzmqtlqepyrws4YHeGeFkg7vulZuft/LtS+AlWEECKvSzggHoZo+lHlKzWntnrWQIHrJIxi7YqWa4++TNvCjgAxZKKei3r9TfCgwQO2J8nqXlYywMLC35Lt4ADsFFSNqNdyRMb2W8jrQQO6Jwj41Gh5ZGV4q60xseGiIxPwV4lz+xkVKQx/oczZPwW9yh5aCmnHuPzxc2Slsy1x5TcG7z0DaTu82JJ26T1CRUBRHIre5GS9+eKJ7LKv1cRQOTs+3ZjrH54IV+8c0tDUsnV2bwVe3FmnXWzxWPRhxr7ldwdvviBtw5hdL1Nz8wUX2TftukrLY+u5t/54gcdf2C45E/Nr5RenSl+ihU9u72tV8mzuxOnzS5ZurKi8uXK9asfv2felRdKQDIHHl5+8rnqVXyDmoiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiILPgHLnDVIGWeWBIAAAAASUVORK5CYII="/>
 <rect x="17" y="11" width="46" height="46" rx="9" fill="none" stroke="#fff" stroke-width="1.5"/>
 <text class="muted" x="74" y="38" font-size="12" font-weight="700" letter-spacing="1.7">12 / HOME ASSISTANT</text>

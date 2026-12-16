@@ -3,6 +3,8 @@
     <style>
       :root { color-scheme: light dark; }
       .bg { fill:#f4f3ef; }
+      .project-logo-bg { fill:#333; }
+      .project-logo-glyph { fill:#f0efe9; }
       .panel { fill:#eceae5; }
       .panel2 { fill:#e7e5df; }
       .text { fill:#11110f; }
@@ -12,6 +14,7 @@
       .accentText { fill:#f4f3ef; }
       @media (prefers-color-scheme: dark) {
         .bg { fill:#111210; }
+        .project-logo-bg { fill:none; }
         .panel { fill:#191a17; }
         .panel2 { fill:#151613; }
         .text { fill:#f0efe9; }
@@ -25,6 +28,7 @@
     
 <rect class="bg" width="620" height="222"/>
 <line class="line" x1="0" y1="1" x2="620" y2="1"/>
+<rect class="project-logo-bg" x="17" y="11" width="46" height="46" rx="9"/>
 <svg x="22" y="16" width="36" height="36" viewBox="0 0 90 90" fill="none" stroke="#e9ff5b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.86 72.58A36 36 0 0 1 21.86 17.42"/><path d="M12.45 17.09L21.86 17.42L20.55 26.75"/><path d="M68.14 17.42A36 36 0 0 1 68.14 72.58"/><path d="M77.55 72.91L68.14 72.58L69.45 63.25"/><rect x="35" y="19" width="20" height="52" rx="8"/><path d="M45 58h0" stroke-width="7"/></svg>
 <rect x="17" y="11" width="46" height="46" rx="9" fill="none" stroke="#fff" stroke-width="1.5"/>
 <text class="muted" x="74" y="38" font-size="12" font-weight="700" letter-spacing="1.7">04 / SYNC</text>

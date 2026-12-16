@@ -3,6 +3,8 @@
     <style>
       :root { color-scheme: light dark; }
       .bg { fill:#f4f3ef; }
+      .project-logo-bg { fill:#333; }
+      .project-logo-glyph { fill:#f0efe9; }
       .panel { fill:#eceae5; }
       .panel2 { fill:#e7e5df; }
       .text { fill:#11110f; }
@@ -12,6 +14,7 @@
       .accentText { fill:#f4f3ef; }
       @media (prefers-color-scheme: dark) {
         .bg { fill:#111210; }
+        .project-logo-bg { fill:none; }
         .panel { fill:#191a17; }
         .panel2 { fill:#151613; }
         .text { fill:#f0efe9; }
@@ -25,8 +28,9 @@
     
 <rect class="bg" width="620" height="222"/>
 <line class="line" x1="0" y1="1" x2="620" y2="1"/>
+<rect class="project-logo-bg" x="17" y="11" width="46" height="46" rx="9"/>
 <!-- Google Material Symbols Outlined: list_arrow, wght 100, FILL 0, GRAD 0, opsz 24; Apache-2.0. -->
-<svg x="18" y="12" width="44" height="44" viewBox="0 -960 960 960"><path class="text" d="M249-217 132-332l20-19 83 79v-441h28v441l84-79 19 19-117 115Zm250-30v-28h329v28H499Zm0-218v-28h329v28H499Zm0-218v-28h329v28H499Z"/></svg>
+<svg x="18" y="12" width="44" height="44" viewBox="0 -960 960 960"><path class="project-logo-glyph" d="M249-217 132-332l20-19 83 79v-441h28v441l84-79 19 19-117 115Zm250-30v-28h329v28H499Zm0-218v-28h329v28H499Zm0-218v-28h329v28H499Z"/></svg>
 <rect x="17" y="11" width="46" height="46" rx="9" fill="none" stroke="#fff" stroke-width="1.5"/>
 <text class="muted" x="74" y="38" font-size="12" font-weight="700" letter-spacing="1.7">09 / INTEGRATION</text>
 <text class="muted" x="574" y="34" font-size="18" text-anchor="end">↗</text>

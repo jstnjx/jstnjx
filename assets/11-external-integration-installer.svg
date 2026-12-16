@@ -3,6 +3,8 @@
     <style>
       :root { color-scheme: light dark; }
       .bg { fill:#f4f3ef; }
+      .project-logo-bg { fill:#333; }
+      .project-logo-glyph { fill:#f0efe9; }
       .panel { fill:#eceae5; }
       .panel2 { fill:#e7e5df; }
       .text { fill:#11110f; }
@@ -12,6 +14,7 @@
       .accentText { fill:#f4f3ef; }
       @media (prefers-color-scheme: dark) {
         .bg { fill:#111210; }
+        .project-logo-bg { fill:none; }
         .panel { fill:#191a17; }
         .panel2 { fill:#151613; }
         .text { fill:#f0efe9; }
@@ -25,6 +28,7 @@
     
 <rect class="bg" width="620" height="222"/>
 <line class="line" x1="0" y1="1" x2="620" y2="1"/>
+<rect class="project-logo-bg" x="17" y="11" width="46" height="46" rx="9"/>
 <svg x="18" y="12" width="44" height="44" viewBox="0 0 64 64"><title id="title">UC External Integration Installer</title>
   <desc id="desc">Electric yellow rounded square with a centered dark square.</desc>
   <rect width="64" height="64" rx="15" fill="#faff69"/>
