@@ -15,7 +15,7 @@
 <br><br>
 
 <a href="https://github.com/jstnjx">
-<img src="./assets/contributions-3d-a2eda98d67ec505b.svg" width="100%" alt="GitHub 3D contribution calendar showing daily activity over the last year">
+<img src="./assets/contributions-3d-a06f296345837f88.svg" width="100%" alt="GitHub 3D contribution calendar showing daily activity over the last year">
 </a>
 
 <br><br>
