@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="283" viewBox="0 0 1280 283" role="img">
+<title>Remote Two and Remote 3 — Customize with Unfolded.Tools, Control with UC Remote, Automate with Advanced Automations, Expand with Community integrations</title>
+<style>
+:root{color-scheme:light dark}
+.paper{fill:#f4f3ef}.ink{fill:#111210}.sub{fill:#494b46}
+.rule{stroke:#c9cac2}.green{fill:#17734a}.wash{fill:#e2ede5}
+@media(prefers-color-scheme:dark){
+.paper{fill:#111210}.ink{fill:#f4f3ef}.sub{fill:#c0c2ba}
+.rule{stroke:#393d38}.green{fill:#78dfa1}.wash{fill:#1e3528}}
+text{font-family:Arial,Helvetica,'Liberation Sans',sans-serif}
+</style>
+<rect class="paper" width="1280" height="283"/>
+<text class="sub" x="48" y="46" font-size="16" font-weight="700" letter-spacing="1.65" text-anchor="start">[ TOOLS AND INTEGRATIONS ]</text>
+<text class="ink" x="640" y="105" font-size="44" font-weight="700" letter-spacing="-1.5" text-anchor="middle">Remote Two and Remote 3</text>
+<path class="rule" d="M640 122L640 145"/>
+<path class="rule" d="M184 145L1096 145"/>
+<path class="rule" d="M184 145L184 168"/>
+<circle class="green" cx="184" cy="168" r="5"/><text class="ink" x="184" y="213" font-size="29" font-weight="700" letter-spacing="-0.6" text-anchor="middle">Customize</text>
+<text class="sub" x="184" y="249" font-size="22" font-weight="400" letter-spacing="0" text-anchor="middle">Unfolded.Tools</text>
+<path class="rule" d="M488 145L488 168"/>
+<circle class="green" cx="488" cy="168" r="5"/><text class="ink" x="488" y="213" font-size="29" font-weight="700" letter-spacing="-0.6" text-anchor="middle">Control</text>
+<text class="sub" x="488" y="249" font-size="22" font-weight="400" letter-spacing="0" text-anchor="middle">UC Remote</text>
+<path class="rule" d="M792 145L792 168"/>
+<circle class="green" cx="792" cy="168" r="5"/><text class="ink" x="792" y="213" font-size="29" font-weight="700" letter-spacing="-0.6" text-anchor="middle">Automate</text>
+<text class="sub" x="792" y="249" font-size="22" font-weight="400" letter-spacing="0" text-anchor="middle">Advanced Automations</text>
+<path class="rule" d="M1096 145L1096 168"/>
+<circle class="green" cx="1096" cy="168" r="5"/><text class="ink" x="1096" y="213" font-size="29" font-weight="700" letter-spacing="-0.6" text-anchor="middle">Expand</text>
+<text class="sub" x="1096" y="249" font-size="22" font-weight="400" letter-spacing="0" text-anchor="middle">Community integrations</text>
+</svg>

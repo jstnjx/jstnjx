@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="74" viewBox="256 316 256 74">
+<svg xmlns="http://www.w3.org/2000/svg" width="204.8" height="74" viewBox="256 316 204.8 74">
   <style>
       :root { color-scheme: light dark; }
       .bg { fill:#f4f3ef; }
       .panel { fill:#eceae5; }
       .panel2 { fill:#e7e5df; }
       .text { fill:#11110f; }
-      .muted { fill:#6e6d67; }
+      .muted { fill:#504f49; }
       .line { stroke:#c9c7bf; }
       .accent { fill:#11110f; }
       .accentText { fill:#f4f3ef; }
@@ -14,7 +14,7 @@
         .panel { fill:#191a17; }
         .panel2 { fill:#151613; }
         .text { fill:#f0efe9; }
-        .muted { fill:#99988f; }
+        .muted { fill:#bdbcb4; }
         .line { stroke:#34352f; }
         .accent { fill:#f0efe9; }
         .accentText { fill:#111210; }

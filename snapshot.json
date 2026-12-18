@@ -1,0 +1,122 @@
+{
+  "totalDownloads": 63914,
+  "uploadedCommunityIcons": 1333,
+  "tvChannelLogos": 7646,
+  "totalAppIcons": 299,
+  "followers": 4,
+  "stars": 43,
+  "releases": [
+    {
+      "slug": "stream-view",
+      "tag": "v1.2.0",
+      "date": "2026-12-02"
+    },
+    {
+      "slug": "ps5-connect",
+      "tag": "v1.0.2",
+      "date": "2026-11-14"
+    },
+    {
+      "slug": "remote-sync",
+      "tag": "v0.11.4",
+      "date": "2026-11-13"
+    },
+    {
+      "slug": "dashboard",
+      "tag": "v1.12.4",
+      "date": "2026-11-06"
+    },
+    {
+      "slug": "advanced-automations",
+      "tag": "v2.0.0",
+      "date": "2026-08-30"
+    }
+  ],
+  "projectStats": {
+    "advanced-automations": {
+      "stars": 8,
+      "version": "v2.0.0",
+      "downloads": 2637,
+      "assets": 20,
+      "releases": 3,
+      "releaseDownloads": 77,
+      "containerPulls": 2560,
+      "approximate": true
+    },
+    "remote-sync": {
+      "stars": 4,
+      "version": "v0.11.4",
+      "downloads": 335,
+      "assets": 24,
+      "releases": 13,
+      "releaseDownloads": 78,
+      "containerPulls": 257,
+      "approximate": false
+    },
+    "stream-view": {
+      "stars": 2,
+      "version": "v1.2.0",
+      "downloads": 13,
+      "assets": 4,
+      "releases": 2
+    },
+    "dashboard": {
+      "stars": 5,
+      "version": "v1.12.4",
+      "downloads": 393,
+      "assets": 6,
+      "releases": 4,
+      "releaseDownloads": 49,
+      "containerPulls": 344,
+      "approximate": false
+    },
+    "ps5-connect": {
+      "stars": 3,
+      "version": "v1.0.2",
+      "downloads": 13,
+      "assets": 3,
+      "releases": 3
+    },
+    "custom-select": {
+      "stars": 2,
+      "version": "v0.1.1",
+      "downloads": 8,
+      "assets": 2,
+      "releases": 2
+    },
+    "apple-tv-keyboard": {
+      "stars": 2,
+      "version": "v0.1.3",
+      "downloads": 74,
+      "assets": 6,
+      "releases": 3,
+      "releaseDownloads": 42,
+      "containerPulls": 32,
+      "approximate": false
+    },
+    "external-integration-installer": {
+      "stars": 3,
+      "version": "v1.0.12",
+      "downloads": 0,
+      "assets": 0,
+      "releases": 12
+    },
+    "ha-unfolded-circle-dock": {
+      "stars": 4,
+      "version": "v1.5.3",
+      "downloads": 46,
+      "assets": 8,
+      "releases": 8
+    },
+    "virtual-remote-arm64": {
+      "stars": 1,
+      "version": "v0.15.1",
+      "downloads": 1115,
+      "assets": 33,
+      "releases": 21,
+      "releaseDownloads": 5,
+      "containerPulls": 1110,
+      "approximate": true
+    }
+  }
+}

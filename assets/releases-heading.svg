@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="68" viewBox="0 0 1280 68" role="img">
+<title>Latest releases</title>
+<style>
+:root{color-scheme:light dark}
+.paper{fill:#f4f3ef}.ink{fill:#111210}.sub{fill:#494b46}
+.rule{stroke:#c9cac2}.green{fill:#17734a}.wash{fill:#e2ede5}
+@media(prefers-color-scheme:dark){
+.paper{fill:#111210}.ink{fill:#f4f3ef}.sub{fill:#c0c2ba}
+.rule{stroke:#393d38}.green{fill:#78dfa1}.wash{fill:#1e3528}}
+text{font-family:Arial,Helvetica,'Liberation Sans',sans-serif}
+</style>
+<rect class="paper" width="1280" height="68"/>
+<text class="sub" x="48" y="44" font-size="16" font-weight="700" letter-spacing="1.65" text-anchor="start">[ LATEST RELEASES ]</text>
+</svg>

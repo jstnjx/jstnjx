@@ -1,0 +1,124 @@
+[
+  {
+    "slug": "uc-remote-app",
+    "name": "UC Remote",
+    "url": "https://ucremote.app/",
+    "lines": [
+      "Start an Activity, adjust the lights and control",
+      "playback from your phone or tablet."
+    ]
+  },
+  {
+    "slug": "unfolded-tools",
+    "name": "Unfolded.Tools",
+    "url": "https://unfolded.tools/",
+    "lines": [
+      "Design icons and backgrounds, find integrations",
+      "and share your setup with other Remote owners."
+    ]
+  },
+  {
+    "slug": "advanced-automations",
+    "name": "Advanced Automations",
+    "url": "https://github.com/jstnjx/uc-advanced-automations",
+    "lines": [
+      "Build local routines from triggers, conditions",
+      "and actions in a visual editor."
+    ],
+    "container": "uc-advanced-automations"
+  },
+  {
+    "slug": "remote-sync",
+    "name": "Remote Sync",
+    "url": "https://github.com/jstnjx/uc-remote-sync",
+    "lines": [
+      "Keep several Remotes in sync by copying",
+      "settings from a primary Remote."
+    ],
+    "container": "uc-remote-sync"
+  },
+  {
+    "slug": "stream-view",
+    "name": "Stream View",
+    "url": "https://github.com/jstnjx/uc-intg-stream-view",
+    "lines": [
+      "Watch a live camera feed in a Web View",
+      "on your Remote."
+    ]
+  },
+  {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "url": "https://github.com/jstnjx/uc-dashboard",
+    "lines": [
+      "Build a web dashboard with controls, widgets",
+      "and live camera feeds."
+    ],
+    "container": "uc-dashboard"
+  },
+  {
+    "slug": "ps5-connect",
+    "name": "PS5 Connect",
+    "url": "https://github.com/jstnjx/uc-intg-ps5-connect",
+    "lines": [
+      "Power on your PlayStation 5, launch games",
+      "and check trophies from your Remote."
+    ]
+  },
+  {
+    "slug": "bundle-builder",
+    "name": "Bundle Builder",
+    "url": "https://bundle.unfolded.tools",
+    "lines": [
+      "Combine community integrations into a single",
+      "bundle for your Remote."
+    ]
+  },
+  {
+    "slug": "custom-select",
+    "name": "Custom Select",
+    "url": "https://github.com/jstnjx/uc-intg-custom-select",
+    "lines": [
+      "Create a selector with custom icons, styling",
+      "and commands for each option."
+    ]
+  },
+  {
+    "slug": "apple-tv-keyboard",
+    "name": "Apple TV Keyboard",
+    "url": "https://github.com/jstnjx/uc-intg-appletv-keyboard",
+    "lines": [
+      "Type on Apple TV using the search field",
+      "in the Remote’s Media Browser."
+    ],
+    "container": "uc-intg-appletv-keyboard"
+  },
+  {
+    "slug": "external-integration-installer",
+    "name": "External Integration Installer",
+    "url": "https://github.com/jstnjx/uc-external-integration-installer",
+    "lines": [
+      "Install and update external integrations",
+      "from a web browser."
+    ]
+  },
+  {
+    "slug": "ha-unfolded-circle-dock",
+    "name": "Unfolded Circle Dock",
+    "url": "https://github.com/jstnjx/hass_unfolded_circle_dock",
+    "lines": [
+      "Send infrared and serial commands from",
+      "Home Assistant through the Dock."
+    ]
+  },
+  {
+    "slug": "virtual-remote-arm64",
+    "name": "UC Virtual Remote",
+    "url": "https://github.com/jstnjx/uc-virtual-remote-arm64",
+    "container": "uc-virtual-remote-arm64",
+    "lines": [
+      "Run the Remote Core and Web Configurator",
+      "in Docker on ARM64 or AMD64 Linux."
+    ]
+  }
+]
