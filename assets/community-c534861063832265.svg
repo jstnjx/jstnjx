@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="217" viewBox="0 0 1280 217" role="img">
+<title>Unfolded.Tools — 63,914 asset downloads, 1,333 community icons, 7,646 tv channel logos, 299 app icons</title>
+<style>
+:root{color-scheme:light dark}
+.paper{fill:#f4f3ef}.ink{fill:#111210}.sub{fill:#494b46}
+.rule{stroke:#c9cac2}.green{fill:#17734a}.wash{fill:#e2ede5}
+@media(prefers-color-scheme:dark){
+.paper{fill:#111210}.ink{fill:#f4f3ef}.sub{fill:#c0c2ba}
+.rule{stroke:#393d38}.green{fill:#78dfa1}.wash{fill:#1e3528}}
+text{font-family:Arial,Helvetica,'Liberation Sans',sans-serif}
+</style>
+<rect class="paper" width="1280" height="217"/>
+<text class="sub" x="48" y="44" font-size="16" font-weight="700" letter-spacing="1.65" text-anchor="start">[ UNFOLDED.TOOLS  /  COMMUNITY ACTIVITY ]</text>
+<path class="rule" d="M48 69L1232 69"/>
+<text class="ink" x="196" y="137" font-size="54" font-weight="700" letter-spacing="-2" text-anchor="middle">63,914</text>
+<text class="sub" x="196" y="178" font-size="23" font-weight="500" letter-spacing="0" text-anchor="middle">Asset downloads</text>
+<text class="ink" x="492" y="137" font-size="54" font-weight="700" letter-spacing="-2" text-anchor="middle">1,333</text>
+<text class="sub" x="492" y="178" font-size="23" font-weight="500" letter-spacing="0" text-anchor="middle">Community icons</text>
+<text class="ink" x="788" y="137" font-size="54" font-weight="700" letter-spacing="-2" text-anchor="middle">7,646</text>
+<text class="sub" x="788" y="178" font-size="23" font-weight="500" letter-spacing="0" text-anchor="middle">TV channel logos</text>
+<text class="ink" x="1084" y="137" font-size="54" font-weight="700" letter-spacing="-2" text-anchor="middle">299</text>
+<text class="sub" x="1084" y="178" font-size="23" font-weight="500" letter-spacing="0" text-anchor="middle">App icons</text>
+</svg>

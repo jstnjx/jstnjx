@@ -69,9 +69,10 @@ def image(name, alt, width=100, url=None):
     return f'<a href="{escape(url)}">{img}</a>' if url else img
 
 
-def panel(name, w, h, alt, body, width=100, url=None, hashed=False):
-    data = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-            f'viewBox="0 0 {w} {h}" role="img">\n<title>{escape(alt)}</title>\n'
+def panel(name, w, h, alt, body, width=100, url=None, hashed=False, margin=0):
+    outer_w, outer_h = w + 2 * margin, h + 2 * margin
+    data = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{outer_w}" height="{outer_h}" '
+            f'viewBox="{-margin} {-margin} {outer_w} {outer_h}" role="img">\n<title>{escape(alt)}</title>\n'
             f'<style>{CSS}</style>\n<rect class="paper" width="{w}" height="{h}"/>\n'
             f'{body}</svg>\n').encode()
     if hashed:
@@ -143,6 +144,12 @@ def card_metrics(project, stats):
     return body, ', '.join(labels)
 
 
+def project_tile(name, alt, body, url=None):
+    # Each half-width SVG has a transparent 4-unit margin on every edge.
+    # Adjacent edges form the same 8-unit gap across and down the grid.
+    return panel(name, 632, 214, alt, body, 50, url, hashed=True, margin=4)
+
+
 def card(project, stats):
     slug = project['slug']
     body = artwork(f'logos/{slug}.svg', 26, 22, 48, 48)
@@ -154,8 +161,7 @@ def card(project, stats):
     body += ('<style>.metric-icon{stroke:#494b46}@media(prefers-color-scheme:dark)'
              '{.metric-icon{stroke:#c0c2ba}}</style>') + metrics
     alt = project['name'] + ' — ' + ' '.join(project['lines']) + ' ' + detail
-    return panel('card-' + slug, 632, 214,
-                 alt, body, 49, project['url'], hashed=True)
+    return project_tile('card-' + slug, alt, body, project['url'])
 
 
 def upcoming_card():
@@ -186,14 +192,14 @@ def upcoming_card():
 </g>
 """
     body += txt(316, 156, title, 30, 700, 'ink', -.8, 'middle')
-    return panel('upcoming', 632, 214, title, body, 49, hashed=True)
+    return project_tile('upcoming', title, body)
 
 
 def project_grid(projects, stats):
     tiles = [card(project, stats) for project in projects]
     if len(tiles) % 2:
         tiles.append(upcoming_card())
-    return '<br>\n'.join(' '.join(tiles[i:i + 2]) for i in range(0, len(tiles), 2))
+    return '<br>\n'.join(''.join(tiles[i:i + 2]) for i in range(0, len(tiles), 2))
 
 
 def statistics(data):
@@ -201,10 +207,10 @@ def statistics(data):
     body += line(48, 69, 1232, 69)
     labels = []
     for i, (key, caption, _) in enumerate(METRICS):
-        x = 48 + i * 300
+        x = 48 + (2 * i + 1) * (1232 - 48) // (2 * len(METRICS))
         value = f'{data[key]:,}'
-        body += txt(x, 137, value, 54, 700, spacing=-2)
-        body += txt(x, 178, caption, 23, 500, 'sub')
+        body += txt(x, 137, value, 54, 700, spacing=-2, anchor='middle')
+        body += txt(x, 178, caption, 23, 500, 'sub', anchor='middle')
         labels.append(f'{value} {caption.lower()}')
     return panel('community', 1280, 217, 'Unfolded.Tools — ' + ', '.join(labels),
                  body, url=SITE, hashed=True)
