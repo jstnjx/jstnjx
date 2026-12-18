@@ -22,13 +22,7 @@
 <a href="https://github.com/jstnjx/uc-external-integration-installer"><img src="./assets/card-external-integration-installer-98700286787bb2fa.svg" width="49%" align="top" alt="External Integration Installer — Install and update external integrations from a web browser. 3 stars, 12 releases, v1.0.12"></a> <a href="https://github.com/jstnjx/hass_unfolded_circle_dock"><img src="./assets/card-ha-unfolded-circle-dock-6120f076fe4825f6.svg" width="49%" align="top" alt="Unfolded Circle Dock — Send infrared and serial commands from Home Assistant through the Dock. 4 stars, 46 downloads, v1.5.3"></a><br>
 <a href="https://github.com/jstnjx/uc-virtual-remote-arm64"><img src="./assets/card-virtual-remote-arm64-dbcbb653ad88356e.svg" width="49%" align="top" alt="UC Virtual Remote — Run the Remote Core and Web Configurator in Docker on ARM64 or AMD64 Linux. 1 star, 1,115 downloads, v0.15.1"></a> <img src="./assets/upcoming-cdb4f20564d35ea9.svg" width="49%" align="top" alt="More projects in the works"></p>
 
-<<<<<<< HEAD
 <p align="center"><a href="https://github.com/jstnjx"><img src="./assets/contributions-3d-a06f296345837f88.svg" width="100%" align="top" alt="Public GitHub contributions over the past year, by day"></a></p>
-=======
-<a href="https://github.com/jstnjx">
-<img src="./assets/contributions-3d-a06f296345837f88.svg" width="100%" alt="GitHub 3D contribution calendar showing daily activity over the last year">
-</a>
->>>>>>> refs/remotes/origin/main
 
 <p align="center"><img src="./assets/stack.svg" width="100%" align="top" alt="Tech stack — Swift, Kotlin, Rust, Python, TypeScript, JavaScript, HTML, CSS, Sass, Tailwind, Node.js, Express, PostgreSQL, Redis, Docker, Cloudflare, Git, GitHub"></p>
 
