@@ -69,16 +69,23 @@ def image(name, alt, width=100, url=None):
     return f'<a href="{escape(url)}">{img}</a>' if url else img
 
 
-def panel(name, w, h, alt, body, width=100, url=None, hashed=False, margin=0):
-    outer_w, outer_h = w + 2 * margin, h + 2 * margin
+def panel(name, w, h, alt, body, width=100, url=None, hashed=False, padding=(0, 0, 0, 0)):
+    left, top, right, bottom = padding
+    outer_w, outer_h = w + left + right, h + top + bottom
     data = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{outer_w}" height="{outer_h}" '
-            f'viewBox="{-margin} {-margin} {outer_w} {outer_h}" role="img">\n<title>{escape(alt)}</title>\n'
+            f'viewBox="{-left} {-top} {outer_w} {outer_h}" role="img">\n<title>{escape(alt)}</title>\n'
             f'<style>{CSS}</style>\n<rect class="paper" width="{w}" height="{h}"/>\n'
             f'{body}</svg>\n').encode()
     if hashed:
         name += '-' + hashlib.sha256(data).hexdigest()[:16]
     write(OUT / (name + '.svg'), data)
     return image(name, alt, width, url)
+
+
+def column_padding(right, vertical=0):
+    # Each 632-unit card occupies a 640-unit half-row; all padding is inside.
+    # The outer edges align with full-width panels, while the central gap is 16 units.
+    return (8, vertical, 0, vertical) if right else (0, vertical, 8, vertical)
 
 
 def featured(project, app):
@@ -107,7 +114,8 @@ def featured(project, app):
     body += line(32, 522, 600, 522) + label(32, 561, domain)
     body += txt(600, 561, 'iOS  ·  iPadOS  ·  Android coming soon' if app else 'Icon Creator  ·  Community library',
                 17, 500, 'sub', 0, 'end')
-    return panel(slug, 632, 590, name + ' — ' + ' '.join(project['lines']), body, 49, project['url'])
+    return panel(slug, 632, 590, name + ' — ' + ' '.join(project['lines']), body, 50, project['url'],
+                 padding=column_padding(not app))
 
 
 def card_metrics(project, stats):
@@ -144,13 +152,13 @@ def card_metrics(project, stats):
     return body, ', '.join(labels)
 
 
-def project_tile(name, alt, body, url=None):
-    # Each half-width SVG has a transparent 4-unit margin on every edge.
-    # Adjacent edges form the same 8-unit gap across and down the grid.
-    return panel(name, 632, 214, alt, body, 50, url, hashed=True, margin=4)
+def project_tile(name, alt, body, url=None, right=False):
+    # Match the featured row's width and keep equal horizontal and vertical gutters.
+    return panel(name, 632, 214, alt, body, 50, url, hashed=True,
+                 padding=column_padding(right, vertical=8))
 
 
-def card(project, stats):
+def card(project, stats, right=False):
     slug = project['slug']
     body = artwork(f'logos/{slug}.svg', 26, 22, 48, 48)
     body += txt(90, 57, project['name'], 30, 700, spacing=-.8)
@@ -161,7 +169,7 @@ def card(project, stats):
     body += ('<style>.metric-icon{stroke:#494b46}@media(prefers-color-scheme:dark)'
              '{.metric-icon{stroke:#c0c2ba}}</style>') + metrics
     alt = project['name'] + ' — ' + ' '.join(project['lines']) + ' ' + detail
-    return project_tile('card-' + slug, alt, body, project['url'])
+    return project_tile('card-' + slug, alt, body, project['url'], right=right)
 
 
 def upcoming_card():
@@ -192,11 +200,11 @@ def upcoming_card():
 </g>
 """
     body += txt(316, 156, title, 30, 700, 'ink', -.8, 'middle')
-    return project_tile('upcoming', title, body)
+    return project_tile('upcoming', title, body, right=True)
 
 
 def project_grid(projects, stats):
-    tiles = [card(project, stats) for project in projects]
+    tiles = [card(project, stats, right=bool(i % 2)) for i, project in enumerate(projects)]
     if len(tiles) % 2:
         tiles.append(upcoming_card())
     return '<br>\n'.join(''.join(tiles[i:i + 2]) for i in range(0, len(tiles), 2))
@@ -353,7 +361,7 @@ def build(data):
              + image('hero-space', '', 42)
              + github_button('followers', data['followers'], '?tab=followers')
              + github_button('stars', data['stars'], '?tab=repositories&sort=stargazers'))
-    panels = [hero + '<br>' + links, featured(projects[0], True) + ' ' + featured(projects[1], False),
+    panels = [hero + '<br>' + links, featured(projects[0], True) + featured(projects[1], False),
               statistics(data), release_list(projects, data['releases']), diagram()]
     if projects[2:]:
         panels.append(project_grid(projects[2:], data['projectStats']))
