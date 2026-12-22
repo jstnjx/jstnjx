@@ -59,7 +59,7 @@ def line(x1, y1, x2, y2):
 
 def artwork(path, x, y, w, h):
     src = ART / path
-    mime = {'.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png'}[src.suffix]
+    mime = {'.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg'}[src.suffix]
     data = base64.b64encode(src.read_bytes()).decode()
     return f'<image x="{x}" y="{y}" width="{w}" height="{h}" href="data:{mime};base64,{data}"/>\n'
 
@@ -100,8 +100,8 @@ def featured(project, app):
 <g clip-path="url(#frame)"><rect width="632" height="335" fill="url(#glow)"/>
 """
     if app:
-        body += artwork('tablet.webp', 42, 44, 469, 339)
-        body += artwork('phone.webp', 431, 77, 152, 306)
+        # Use a single precomposited JPEG so neither device can render independently.
+        body += artwork('uc-remote-feature.jpg', 0, 0, 632, 335)
     else:
         body += '<rect x="37" y="44" width="510" height="310" rx="14" fill="#12172d"/>'
         body += artwork('icon-creator.webp', 44, 53, 496, 284)
@@ -115,7 +115,7 @@ def featured(project, app):
     body += txt(600, 561, 'iOS  ·  iPadOS  ·  Android coming soon' if app else 'Icon Creator  ·  Community library',
                 17, 500, 'sub', 0, 'end')
     return panel(slug, 632, 590, name + ' — ' + ' '.join(project['lines']), body, 50, project['url'],
-                 padding=column_padding(not app))
+                 hashed=app, padding=column_padding(not app))
 
 
 def card_metrics(project, stats):
@@ -371,7 +371,7 @@ def build(data):
         f'<p align="center">{p}</p>' for p in panels) + '\n'
     write(ROOT / 'README.md', readme.encode())
     # Remove obsolete generated tiles when projects are added or removed.
-    generated = r'(?:community|release|hero-followers|hero-stars|upcoming|card-[\w-]+)-[a-f0-9]{16}\.svg'
+    generated = r'(?:community|release|hero-followers|hero-stars|upcoming|uc-remote-app|card-[\w-]+)-[a-f0-9]{16}\.svg'
     for old in OUT.glob('*.svg'):
         if re.fullmatch(generated, old.name) and old.name not in readme:
             old.unlink()
