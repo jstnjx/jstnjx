@@ -12,7 +12,7 @@ permissions:
   discussions: read
 
 concurrency:
-  group: contribution-calendar
+  group: profile-readme-refresh
   cancel-in-progress: false
 
 jobs:
@@ -348,9 +348,11 @@ jobs:
               days = fetch_public_calendar(args.username)
               svg = render_svg(days, args.username)
               args.output.parent.mkdir(parents=True, exist_ok=True)
-              tmp = args.output.with_name(args.output.name + '.tmp')
-              tmp.write_text(svg, encoding='utf-8')
-              tmp.replace(args.output)
+              data = svg.encode('utf-8')
+              if not args.output.exists() or args.output.read_bytes() != data:
+                  tmp = args.output.with_name(args.output.name + '.tmp')
+                  tmp.write_bytes(data)
+                  tmp.replace(args.output)
               print(f'{args.username}: {sum(d[1] for d in days):,} public contributions across {len(days)} calendar days; wrote {args.output}')
 
 
@@ -376,7 +378,8 @@ jobs:
           updated, count = re.subn(pattern, f"./{target.as_posix()}", original)
           if count != 1:
               raise RuntimeError(f"Expected one contributions image in README.md; found {count}")
-          target.write_bytes(data)
+          if not target.exists() or target.read_bytes() != data:
+              target.write_bytes(data)
           if updated != original:
               readme.write_text(updated, encoding="utf-8")
           for obsolete in source.parent.glob("contributions-3d-*.svg"):

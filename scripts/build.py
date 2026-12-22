@@ -224,13 +224,15 @@ def statistics(data):
                  body, url=SITE, hashed=True)
 
 
-def release_list(projects, releases):
+def release_rows(projects, releases):
     by_slug = {p['slug']: p for p in projects}
     repos = {by_slug[r['slug']]['url'].rstrip('/').casefold() for r in releases}
     if len(releases) != 5 or len(repos) != 5:
         raise ValueError('Expected one release from each of five different repositories')
-    header = label(48, 44, '[ Latest releases ]')
-    parts = [panel('releases-heading', 1280, 68, 'Latest releases', header)]
+    return [(by_slug[r['slug']], r) for r in sorted(releases, key=lambda row: row['date'], reverse=True)]
+
+
+def release_row(project, release, rank):
     # Rank by publication date. Keep the original green for the newest release.
     # Lighter steps are deliberately smaller in dark mode to preserve contrast.
     shades = [
@@ -240,22 +242,26 @@ def release_list(projects, releases):
         ('#f3f8f4', '#30473a'),
         ('#f8fbf9', '#364d40'),
     ]
-    releases = sorted(releases, key=lambda row: row['date'], reverse=True)
-    for release, (light, dark) in zip(releases, shades):
-        p = by_slug[release['slug']]
-        when = date.fromisoformat(release['date']).strftime('%d %b %Y')
-        tag = release['tag']
-        body = (f'<style>.release-bg{{fill:{light}}}'
-                f'@media(prefers-color-scheme:dark){{.release-bg{{fill:{dark}}}}}</style>'
-                '<rect class="release-bg" width="1280" height="74"/>')
-        body += artwork('logos/' + p['slug'] + '.svg', 48, 15, 44, 44)
-        body += txt(113, 47, p['name'], 28, 700, spacing=-.55)
-        body += txt(710, 46, tag, 25, 700, 'green')
-        body += txt(1174, 46, when, 23, 400, 'sub', 0, 'end')
-        body += txt(1232, 46, '↗', 25, 400, 'sub', 0, 'end')
-        url = p['url'] + '/releases/tag/' + quote(tag, safe='')
-        parts.append(panel('release', 1280, 74, f"{p['name']} {tag} — {when}",
-                           body, url=url, hashed=True))
+    light, dark = shades[rank]
+    when = date.fromisoformat(release['date']).strftime('%d %b %Y')
+    tag = release['tag']
+    body = (f'<style>.release-bg{{fill:{light}}}'
+            f'@media(prefers-color-scheme:dark){{.release-bg{{fill:{dark}}}}}</style>'
+            '<rect class="release-bg" width="1280" height="74"/>')
+    body += artwork('logos/' + project['slug'] + '.svg', 48, 15, 44, 44)
+    body += txt(113, 47, project['name'], 28, 700, spacing=-.55)
+    body += txt(710, 46, tag, 25, 700, 'green')
+    body += txt(1174, 46, when, 23, 400, 'sub', 0, 'end')
+    body += txt(1232, 46, '↗', 25, 400, 'sub', 0, 'end')
+    url = project['url'] + '/releases/tag/' + quote(tag, safe='')
+    return panel('release', 1280, 74, f"{project['name']} {tag} — {when}",
+                 body, url=url, hashed=True)
+
+
+def release_list(projects, releases):
+    header = label(48, 44, '[ Latest releases ]')
+    parts = [panel('releases-heading', 1280, 68, 'Latest releases', header)]
+    parts.extend(release_row(p, r, rank) for rank, (p, r) in enumerate(release_rows(projects, releases)))
     return '<br>\n'.join(parts)
 
 
@@ -377,13 +383,71 @@ def build(data):
             old.unlink()
 
 
+def refresh_dynamic(previous, data, projects):
+    """Update only changed live tiles, without rebuilding the static profile."""
+    readme_path = ROOT / 'README.md'
+    original = readme_path.read_text(encoding='utf-8')
+    updated = original
+
+    def anchor_pattern(name):
+        return (r'<a\b[^>]*><img\b[^>]*src="\./assets/' + re.escape(name)
+                + r'-[a-f0-9]{16}\.svg"[^>]*></a>')
+
+    def replace_one(pattern, render):
+        nonlocal updated
+        matches = list(re.finditer(pattern, updated))
+        if len(matches) != 1:
+            raise RuntimeError(f'Expected one live README tile, found {len(matches)}: {pattern}')
+        match = matches[0]
+        updated = updated[:match.start()] + render() + updated[match.end():]
+
+    for key, destination in (('followers', '?tab=followers'),
+                             ('stars', '?tab=repositories&sort=stargazers')):
+        if previous[key] != data[key]:
+            replace_one(anchor_pattern('hero-' + key),
+                        lambda: github_button(key, data[key], destination))
+
+    if any(previous[key] != data[key] for key, _, _ in METRICS):
+        replace_one(anchor_pattern('community'), lambda: statistics(data))
+
+    if previous['releases'] != data['releases']:
+        # Leave the heading untouched. Each row is content-addressed, including its rank.
+        row = anchor_pattern('release')
+        previous_rows = release_rows(projects, previous['releases'])
+        new_rows = release_rows(projects, data['releases'])
+        anchors = re.findall(row, updated)
+        if len(anchors) != 5:
+            raise RuntimeError(f'Expected five release links, found {len(anchors)}')
+        replacement = '<br>\n'.join(
+            anchors[rank] if new == old else release_row(*new, rank)
+            for rank, (old, new) in enumerate(zip(previous_rows, new_rows)))
+        replace_one(row + (r'<br>\n' + row) * 4, lambda: replacement)
+
+    for i, project in enumerate(projects[2:]):
+        # Compare displayed metrics rather than invisible snapshot metadata.
+        if card_metrics(project, previous['projectStats']) != card_metrics(project, data['projectStats']):
+            replace_one(anchor_pattern('card-' + project['slug']),
+                        lambda: card(project, data['projectStats'], right=bool(i % 2)))
+
+    if updated != original:
+        write(readme_path, updated.encode())
+        # Only retire superseded references, not unrelated or static assets.
+        pattern = r'\./assets/((?:community|release|hero-followers|hero-stars|card-[\w-]+)-[a-f0-9]{16}\.svg)'
+        for name in set(re.findall(pattern, original)) - set(re.findall(pattern, updated)):
+            (OUT / name).unlink(missing_ok=True)
+
+
 if __name__ == '__main__':
     data = load('snapshot.json')
     if '--refresh' in sys.argv:
         from refresh import refresh
-        data = refresh(data, load('projects.json'))
-        write(ROOT / 'snapshot.json', (json.dumps(data, indent=2) + '\n').encode())
-    build(data)
+        projects = load('projects.json')
+        refreshed = refresh(data, projects)
+        refresh_dynamic(data, refreshed, projects)
+        if refreshed != data:
+            write(ROOT / 'snapshot.json', (json.dumps(refreshed, indent=2) + '\n').encode())
+    else:
+        build(data)
     if '--preview' in sys.argv:
         html = """<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

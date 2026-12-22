@@ -1,5 +1,6 @@
 """Refresh only public data. Never forward a token to the community website."""
 import json
+import os
 from decimal import Decimal
 from html.parser import HTMLParser
 from http.client import HTTPException
@@ -7,11 +8,18 @@ import re
 from datetime import datetime
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
+from urllib.parse import urlsplit
 
 
 def get(url):
-    with urlopen(Request(url, headers={'User-Agent': 'jstnjx-profile', 'Accept': 'application/json'}),
-                 timeout=15) as response:
+    request = Request(url, headers={'User-Agent': 'jstnjx-profile', 'Accept': 'application/json'})
+    parsed = urlsplit(url)
+    if parsed.scheme == 'https' and parsed.netloc == 'api.github.com':
+        token = os.environ.get('GITHUB_TOKEN')
+        if token:
+            # Unredirected headers never follow a redirect to another origin.
+            request.add_unredirected_header('Authorization', 'Bearer ' + token)
+    with urlopen(request, timeout=15) as response:
         return json.load(response)
 
 

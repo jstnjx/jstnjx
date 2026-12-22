@@ -11,8 +11,9 @@ on:
 permissions:
   contents: write
 
+# Serialize README writers so their targeted link changes cannot collide.
 concurrency:
-  group: profile-live-statistics
+  group: profile-readme-refresh
   cancel-in-progress: false
 
 jobs:
@@ -26,169 +27,25 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
 
-      - name: Generate SVG statistics
+      - name: Test incremental refresh
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Refresh changed live cards
         env:
-          PROFILE_USERNAME: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          python3 - <<'PY'
-          #!/usr/bin/env python3
-          """Refresh the profile's public statistics as self-contained, theme-aware SVGs."""
-          import json
-          import os
-          import time
-          from html import escape
-          from pathlib import Path
-          from urllib.parse import quote, urlencode
-          from urllib.request import Request, urlopen
+        run: python3 scripts/build.py --refresh
 
-          OUTPUT = Path(os.getenv("STATS_OUTPUT", "assets"))
-          USERNAME = os.getenv("PROFILE_USERNAME", "jstnjx")
-          TOKEN = os.getenv("GITHUB_TOKEN", "")
-
-          # Each SVG occupies its proportional slice of the 1280px-wide stats section.
-          # Link targets remain in the README, so each metric is individually clickable.
-          UNFOLDED = (
-              ("downloads", "DOWNLOADS", "totalDownloads", 256),
-              ("custom-icons", "CUSTOM ICONS", "savedCustoms", 256),
-              ("community-icons", "COMMUNITY ICONS", "uploadedCommunityIcons", 256),
-              ("app-icons", "APP ICONS", "totalAppIcons", 256),
-              ("tv-channel-logos", "TV CHANNEL LOGOS", "tvChannelLogos", 256),
-          )
-          GITHUB = (
-              ("followers", "FOLLOWERS", "followers", 422.4),
-              ("stars", "STARS", "stars", 435.2),
-              ("commits", "COMMITS", "commits", 422.4),
-          )
-
-
-          def number(value):
-              if isinstance(value, bool) or not isinstance(value, int) or value < 0:
-                  raise ValueError(f"Expected nonnegative integer, got {value!r}")
-              return value
-
-
-          def request(url, github=False):
-              headers = {"Accept": "application/json", "User-Agent": "jstnjx-profile-stats"}
-              if github:
-                  if not url.startswith("https://api.github.com/"):
-                      raise ValueError("Invalid GitHub API URL")
-                  headers["Accept"] = "application/vnd.github+json"
-                  headers["X-GitHub-Api-Version"] = "2022-11-28"
-                  if TOKEN:
-                      headers["Authorization"] = f"Bearer {TOKEN}"
-              for attempt in range(3):
-                  try:
-                      with urlopen(Request(url, headers=headers), timeout=20) as res:
-                          return json.load(res)
-                  except (OSError, ValueError):
-                      if attempt == 2:
-                          raise
-                      time.sleep(2 ** attempt)
-
-
-          def site_stats():
-              obj = request("https://unfolded.tools/api/stats")
-              return {key: number(obj[key]) for _, _, key, _ in UNFOLDED}
-
-
-          def github_stats():
-              user = quote(USERNAME, safe="")
-              followers = number(request(f"https://api.github.com/users/{user}", True)["followers"])
-              page = 1
-              seen = set()
-              stars = 0
-              while True:
-                  params = urlencode({"type": "owner", "per_page": 100, "page": page})
-                  repos = request(f"https://api.github.com/users/{user}/repos?{params}", True)
-                  if not isinstance(repos, list):
-                      raise ValueError("Invalid repository list")
-                  for repo in repos:
-                      rid = repo["id"]
-                      if rid in seen:
-                          raise ValueError("Duplicate repository in paginated response")
-                      seen.add(rid)
-                      if repo.get("private") is False and repo.get("visibility", "public") == "public":
-                          stars += number(repo["stargazers_count"])
-                  if len(repos) < 100:
-                      break
-                  page += 1
-                  if page > 100:
-                      raise ValueError("Repository pagination limit exceeded")
-              params = urlencode({"q": f"author:{USERNAME} is:public", "per_page": 1})
-              commits = request(f"https://api.github.com/search/commits?{params}", True)
-              if commits.get("incomplete_results") is not False:
-                  raise ValueError("GitHub commit search returned incomplete results")
-              return {"followers": followers, "stars": stars, "commits": number(commits["total_count"])}
-
-
-          def render(m, value):
-              slug, label, key, width = m
-              w = f"{width:g}"
-              x = float(width) / 2
-              display = f"{number(value):,}"
-              return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="100" viewBox="0 0 {w} 100" role="img" aria-labelledby="{slug}-title">
-          <title id="{slug}-title">{escape(label.title())}: {display}</title>
-          <style>
-            :root {{ color-scheme: light dark; }}
-            .bg {{ fill:#f4f3ef; }}
-            .number {{ fill:#11110f; }}
-            .label {{ fill:#6e6d67; }}
-            @media (prefers-color-scheme: dark) {{
-              .bg {{ fill:#111210; }}
-              .number {{ fill:#f0efe9; }}
-              .label {{ fill:#99988f; }}
-            }}
-            text {{ font-family:Arial,Helvetica,sans-serif; text-anchor:middle; }}
-          </style>
-          <rect class="bg" width="{w}" height="100"/>
-          <text class="label" x="{x:g}" y="28" font-size="13" font-weight="700" letter-spacing="1.25">{escape(label)}</text>
-          <text class="number" x="{x:g}" y="68" font-size="34" font-weight="700" letter-spacing="-1">{display}</text>
-          </svg>
-          '''
-
-
-          def write_group(metrics, values):
-              OUTPUT.mkdir(parents=True, exist_ok=True)
-              # Validate and render the whole group before touching any existing files.
-              rendered = [(OUTPUT / f"stats-{metric[0]}.svg", render(metric, values[metric[2]]))
-                          for metric in metrics]
-              for path, svg in rendered:
-                  tmp = path.with_suffix(".svg.tmp")
-                  tmp.write_text(svg, encoding="utf-8")
-                  tmp.replace(path)
-
-
-          def main():
-              successful = 0
-              for metrics, loader in ((UNFOLDED, site_stats), (GITHUB, github_stats)):
-                  try:
-                      values = loader()
-                      write_group(metrics, values)
-                      print(f"Refreshed {loader.__name__}: {values}", flush=True)
-                      successful += 1
-                  except Exception as exc:
-                      # Keep the last verified figures if either provider is unavailable.
-                      print(f"::warning::{loader.__name__} failed; preserving existing cards: {exc}", flush=True)
-              if not successful:
-                  raise SystemExit("Both statistics sources failed")
-
-
-          if __name__ == "__main__":
-              main()
-          PY
-
-      - name: Commit refreshed statistics
+      - name: Commit changed statistics
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats-{downloads,custom-icons,community-icons,app-icons,tv-channel-logos,followers,stars,commits}.svg
+          git add -A -- README.md snapshot.json 'assets/community-*.svg' 'assets/hero-followers-*.svg' 'assets/hero-stars-*.svg' 'assets/release-*.svg' 'assets/card-*.svg'
           if git diff --cached --quiet; then
             echo "Statistics are unchanged."
             exit 0
           fi
-          git commit -m "Refresh live profile statistics"
+          git commit -m "Refresh changed live profile statistics"
           git pull --rebase origin "$DEFAULT_BRANCH"
           git push origin "HEAD:$DEFAULT_BRANCH"
