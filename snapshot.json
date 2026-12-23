@@ -63,11 +63,11 @@
     "dashboard": {
       "stars": 5,
       "version": "v1.12.4",
-      "downloads": 417,
+      "downloads": 418,
       "assets": 6,
       "releases": 4,
       "releaseDownloads": 50,
-      "containerPulls": 367,
+      "containerPulls": 368,
       "approximate": false
     },
     "ps5-connect": {
