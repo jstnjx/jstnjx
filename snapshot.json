@@ -36,10 +36,10 @@
     "advanced-automations": {
       "stars": 8,
       "version": "v2.0.0",
-      "downloads": 2647,
+      "downloads": 2648,
       "assets": 20,
       "releases": 3,
-      "releaseDownloads": 77,
+      "releaseDownloads": 78,
       "containerPulls": 2570,
       "approximate": true
     },
@@ -63,10 +63,10 @@
     "dashboard": {
       "stars": 5,
       "version": "v1.12.4",
-      "downloads": 419,
+      "downloads": 420,
       "assets": 6,
       "releases": 4,
-      "releaseDownloads": 50,
+      "releaseDownloads": 51,
       "containerPulls": 369,
       "approximate": false
     },
