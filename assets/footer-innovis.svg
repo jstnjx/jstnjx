@@ -59,7 +59,6 @@
   </linearGradient>
 </defs>
 <rect class="bg" width="1280" height="166"/>
-<line class="line" x1="48" y1="1" x2="1232" y2="1"/>
 <g clip-path="url(#footer-clip)" mask="url(#footer-sides-mask)" aria-hidden="true">
   <g mask="url(#footer-horizon-mask)">
     <g class="terrain" mask="url(#footer-signature-mask)">

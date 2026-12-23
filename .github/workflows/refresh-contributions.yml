@@ -309,7 +309,7 @@ jobs:
                   legend.append(f'<rect class="level-{i}-top" x="{1107+i*19}" y="446" width="15" height="15" rx="2"/>')
               title = f'{total:,} GitHub contributions in the last year'
               description = f'{date_range}; {active} active days; peak {peak:,} contributions in one day. Each raised cell is one day with logarithmic height; colors reflect public-only daily activity levels.'
-              return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="483" viewBox="0 0 1280 483" role="img" aria-labelledby="calendar-title calendar-desc">
+              return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="499" viewBox="0 0 1280 499" role="img" aria-labelledby="calendar-title calendar-desc">
           <title id="calendar-title">{escape(title)}</title>
           <desc id="calendar-desc">{escape(description)}</desc>
           <style>

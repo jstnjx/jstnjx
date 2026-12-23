@@ -1306,7 +1306,6 @@
       <text class="matrix-head" x="1266" y="190" opacity="0.86">F</text>
     </g>
   </g>
-  <line class="line" x1="48" y1="42" x2="1232" y2="42" />
   <text class="muted" x="48" y="78" font-size="14" font-weight="700" letter-spacing="2">[ OPEN SOURCE · UNFOLDED CIRCLE · HOME ASSISTANT ]</text>
   <text class="text" x="48" y="188" font-size="92" font-weight="700" letter-spacing="-4">Hey there, I'm Justin.</text>
   <text class="text" x="48" y="245" font-size="30" font-weight="500">Building software for smart homes, connected devices</text>
