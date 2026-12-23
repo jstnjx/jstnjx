@@ -4,7 +4,7 @@
 
 <p align="center"><a href="https://ucremote.app/"><img src="./assets/uc-remote-app-0405e8d7097e434a.svg" width="50%" align="top" alt="UC Remote — Start an Activity, adjust the lights and control playback from your phone or tablet."></a><a href="https://unfolded.tools/"><img src="./assets/unfolded-tools.svg" width="50%" align="top" alt="Unfolded.Tools — Design icons and backgrounds, find integrations and share your setup with other Remote owners."></a></p>
 
-<p align="center"><a href="https://unfolded.tools/"><img src="./assets/community-5d04878e988f2801.svg" width="100%" align="top" alt="Unfolded.Tools — 64,088 asset downloads, 1,333 community icons, 7,646 tv channel logos, 301 app icons"></a></p>
+<p align="center"><a href="https://unfolded.tools/"><img src="./assets/community-368a8c5557f0e62f.svg" width="100%" align="top" alt="Unfolded.Tools — 64,089 asset downloads, 1,333 community icons, 7,646 tv channel logos, 301 app icons"></a></p>
 
 <p align="center"><img src="./assets/releases-heading.svg" width="100%" align="top" alt="Latest releases"><br>
 <a href="https://github.com/jstnjx/uc-intg-stream-view/releases/tag/v1.2.0"><img src="./assets/release-5a0769995f747ce4.svg" width="100%" align="top" alt="Stream View v1.2.0 — 02 Dec 2026"></a><br>
