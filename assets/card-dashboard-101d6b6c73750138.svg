@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="230" viewBox="-8 0 640 230" role="img">
-<title>Dashboard — Build a web dashboard with controls, widgets and live camera feeds. 5 stars, 428 downloads, v1.12.4</title>
+<title>Dashboard — Build a web dashboard with controls, widgets and live camera feeds. 5 stars, 429 downloads, v1.12.4</title>
 <style>
 :root{color-scheme:light dark}
 .paper{fill:#f4f3ef}.ink{fill:#111210}.sub{fill:#494b46}
@@ -17,6 +17,6 @@ text{font-family:Arial,Helvetica,'Liberation Sans',sans-serif}
 <text class="sub" x="27" y="134" font-size="23" font-weight="400" letter-spacing="0" text-anchor="start">and live camera feeds.</text>
 <style>.metric-icon{stroke:#494b46}@media(prefers-color-scheme:dark){.metric-icon{stroke:#c0c2ba}}</style><path class="rule" d="M27 154L605 154"/>
 <path class="sub" transform="translate(39 185)" d="M0-12 3.6-4 12-3 5.8 3 7.6 11 0 7-7.6 11-5.8 3-12-3-3.6-4Z"/><text class="sub" x="60" y="193" font-size="21" font-weight="600" letter-spacing="0" text-anchor="start">5</text>
-<path class="metric-icon" transform="translate(145 185)" d="M0-10V4M-6-2 0 4 6-2M-10 4V10H10V4" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text class="sub" x="167" y="193" font-size="21" font-weight="600" letter-spacing="0" text-anchor="start">428</text>
+<path class="metric-icon" transform="translate(145 185)" d="M0-10V4M-6-2 0 4 6-2M-10 4V10H10V4" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text class="sub" x="167" y="193" font-size="21" font-weight="600" letter-spacing="0" text-anchor="start">429</text>
 <text class="green" x="606" y="193" font-size="21" font-weight="700" letter-spacing="0" text-anchor="end">v1.12.4</text>
 </svg>
