@@ -7,6 +7,11 @@
   "stars": 43,
   "releases": [
     {
+      "slug": "virtual-remote-arm64",
+      "tag": "v0.18.0",
+      "date": "2026-12-25"
+    },
+    {
       "slug": "stream-view",
       "tag": "v1.2.0",
       "date": "2026-12-02"
@@ -25,11 +30,6 @@
       "slug": "dashboard",
       "tag": "v1.12.4",
       "date": "2026-11-06"
-    },
-    {
-      "slug": "advanced-automations",
-      "tag": "v2.0.0",
-      "date": "2026-08-30"
     }
   ],
   "projectStats": {
@@ -46,11 +46,11 @@
     "remote-sync": {
       "stars": 4,
       "version": "v0.11.4",
-      "downloads": 343,
+      "downloads": 400,
       "assets": 24,
       "releases": 13,
       "releaseDownloads": 80,
-      "containerPulls": 263,
+      "containerPulls": 320,
       "approximate": false
     },
     "stream-view": {
@@ -110,12 +110,12 @@
     },
     "virtual-remote-arm64": {
       "stars": 1,
-      "version": "v0.15.1",
-      "downloads": 1158,
-      "assets": 33,
-      "releases": 21,
-      "releaseDownloads": 38,
-      "containerPulls": 1120,
+      "version": "v0.18.0",
+      "downloads": 1171,
+      "assets": 36,
+      "releases": 22,
+      "releaseDownloads": 41,
+      "containerPulls": 1130,
       "approximate": true
     }
   }

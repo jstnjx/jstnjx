@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="230" viewBox="-8 0 640 230" role="img">
-<title>Remote Sync — Keep several Remotes in sync by copying settings from a primary Remote. 4 stars, 343 downloads, v0.11.4</title>
+<title>Remote Sync — Keep several Remotes in sync by copying settings from a primary Remote. 4 stars, 400 downloads, v0.11.4</title>
 <style>
 :root{color-scheme:light dark}
 .paper{fill:#f4f3ef}.ink{fill:#111210}.sub{fill:#494b46}
@@ -17,6 +17,6 @@ text{font-family:Arial,Helvetica,'Liberation Sans',sans-serif}
 <text class="sub" x="27" y="134" font-size="23" font-weight="400" letter-spacing="0" text-anchor="start">settings from a primary Remote.</text>
 <style>.metric-icon{stroke:#494b46}@media(prefers-color-scheme:dark){.metric-icon{stroke:#c0c2ba}}</style><path class="rule" d="M27 154L605 154"/>
 <path class="sub" transform="translate(39 185)" d="M0-12 3.6-4 12-3 5.8 3 7.6 11 0 7-7.6 11-5.8 3-12-3-3.6-4Z"/><text class="sub" x="60" y="193" font-size="21" font-weight="600" letter-spacing="0" text-anchor="start">4</text>
-<path class="metric-icon" transform="translate(145 185)" d="M0-10V4M-6-2 0 4 6-2M-10 4V10H10V4" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text class="sub" x="167" y="193" font-size="21" font-weight="600" letter-spacing="0" text-anchor="start">343</text>
+<path class="metric-icon" transform="translate(145 185)" d="M0-10V4M-6-2 0 4 6-2M-10 4V10H10V4" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text class="sub" x="167" y="193" font-size="21" font-weight="600" letter-spacing="0" text-anchor="start">400</text>
 <text class="green" x="606" y="193" font-size="21" font-weight="700" letter-spacing="0" text-anchor="end">v0.11.4</text>
 </svg>
