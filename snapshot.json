@@ -111,11 +111,11 @@
     "virtual-remote-arm64": {
       "stars": 1,
       "version": "v0.18.1",
-      "downloads": 1194,
+      "downloads": 1204,
       "assets": 39,
       "releases": 23,
       "releaseDownloads": 44,
-      "containerPulls": 1150,
+      "containerPulls": 1160,
       "approximate": true
     }
   }
