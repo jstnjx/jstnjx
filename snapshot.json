@@ -63,10 +63,10 @@
     "dashboard": {
       "stars": 5,
       "version": "v1.12.4",
-      "downloads": 431,
+      "downloads": 432,
       "assets": 6,
       "releases": 4,
-      "releaseDownloads": 51,
+      "releaseDownloads": 52,
       "containerPulls": 380,
       "approximate": false
     },
