@@ -36,11 +36,11 @@
     "advanced-automations": {
       "stars": 8,
       "version": "v2.0.0",
-      "downloads": 2658,
+      "downloads": 2668,
       "assets": 20,
       "releases": 3,
       "releaseDownloads": 78,
-      "containerPulls": 2580,
+      "containerPulls": 2590,
       "approximate": true
     },
     "remote-sync": {
