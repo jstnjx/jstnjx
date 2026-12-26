@@ -1,5 +1,5 @@
 {
-  "totalDownloads": 64141,
+  "totalDownloads": 64142,
   "uploadedCommunityIcons": 1333,
   "tvChannelLogos": 7646,
   "totalAppIcons": 304,
@@ -63,11 +63,11 @@
     "dashboard": {
       "stars": 5,
       "version": "v1.12.4",
-      "downloads": 433,
+      "downloads": 434,
       "assets": 6,
       "releases": 4,
       "releaseDownloads": 52,
-      "containerPulls": 381,
+      "containerPulls": 382,
       "approximate": false
     },
     "ps5-connect": {
