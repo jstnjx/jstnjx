@@ -87,10 +87,10 @@
     "apple-tv-keyboard": {
       "stars": 2,
       "version": "v0.1.3",
-      "downloads": 76,
+      "downloads": 77,
       "assets": 6,
       "releases": 3,
-      "releaseDownloads": 44,
+      "releaseDownloads": 45,
       "containerPulls": 32,
       "approximate": false
     },
