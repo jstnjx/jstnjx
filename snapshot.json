@@ -1,5 +1,5 @@
 {
-  "totalDownloads": 64379,
+  "totalDownloads": 64380,
   "uploadedCommunityIcons": 1333,
   "tvChannelLogos": 7646,
   "totalAppIcons": 304,
@@ -63,11 +63,11 @@
     "dashboard": {
       "stars": 5,
       "version": "v1.12.4",
-      "downloads": 450,
+      "downloads": 451,
       "assets": 6,
       "releases": 4,
       "releaseDownloads": 53,
-      "containerPulls": 397,
+      "containerPulls": 398,
       "approximate": false
     },
     "ps5-connect": {
@@ -111,11 +111,11 @@
     "virtual-remote-arm64": {
       "stars": 1,
       "version": "v0.18.1",
-      "downloads": 1204,
+      "downloads": 1214,
       "assets": 39,
       "releases": 23,
       "releaseDownloads": 44,
-      "containerPulls": 1160,
+      "containerPulls": 1170,
       "approximate": true
     }
   }
