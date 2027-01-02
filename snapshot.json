@@ -1,5 +1,5 @@
 {
-  "totalDownloads": 64513,
+  "totalDownloads": 64519,
   "uploadedCommunityIcons": 1333,
   "tvChannelLogos": 7646,
   "totalAppIcons": 304,
@@ -36,10 +36,10 @@
     "advanced-automations": {
       "stars": 8,
       "version": "v2.0.0",
-      "downloads": 2688,
+      "downloads": 2689,
       "assets": 20,
       "releases": 3,
-      "releaseDownloads": 78,
+      "releaseDownloads": 79,
       "containerPulls": 2610,
       "approximate": true
     },
